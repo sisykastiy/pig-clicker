@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pig Clicker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #101214;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    header {
+      padding: 22px 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .balance {
+      display: flex;
+      gap: 12px;
+      padding: 0 15px;
+    }
+
+    .card {
+      flex: 1;
+      background: #202629;
+      padding: 16px 8px;
+      border-radius: 14px;
+    }
+
+    .card small {
+      color: #aab5b5;
+    }
+
+    .card h2 {
+      margin: 8px 0 0;
+    }
+
+    .pig-area {
+      margin: 35px 15px 20px;
+      padding: 30px 10px;
+      background: #19251f;
+      border-radius: 22px;
+    }
+
+    .pig {
+      font-size: 145px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s;
+    }
+
+    .pig:active {
+      transform: scale(0.9);
+    }
+
+    .tap {
+      margin: 20px 15px;
+      padding: 20px;
+      background: #24372c;
+      color: #61e58e;
+      border-radius: 18px;
+      font-weight: bold;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background: #191d20;
+      padding: 15px 3px;
+      color: #aab5b5;
+      font-size: 11px;
+    }
+
+    nav div {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>PIG FARM</header>
+
+  <div class="balance">
+    <div class="card">
+      <small>KG BALANCE</small>
+      <h2 id="kg">0</h2>
+    </div>
+    <div class="card">
+      <small>PIG POINTS</small>
+      <h2>0</h2>
+    </div>
+  </div>
+
+  <div class="pig-area">
+    <h3>НОВИЧОК</h3>
+    <div class="pig" onclick="earn()">🐷</div>
+    <h2 id="total">0 KG</h2>
+    <small>Нажимай на свинью!</small>
+  </div>
+
+  <div class="tap" onclick="earn()">
+    TAP TO EARN<br>+2 KG
+  </div>
+
+  <nav>
+    <div>🏠<br>Главная</div>
+    <div>🌾<br>Ферма</div>
+    <div>🛒<br>Магазин</div>
+    <div>📋<br>Задания</div>
+    <div>🏆<br>Рейтинг</div>
+  </nav>
+
+  <script>
+    let kg = 0;
+
+    function earn() {
+      kg += 2;
+      document.getElementById("kg").textContent = kg;
+      document.getElementById("total").textContent = kg + " KG";
+    }
+  </script>
+
+</body>
+</html>
