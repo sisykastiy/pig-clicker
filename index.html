@@ -1,437 +1,158 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090c09">
-<title>Pig Clicker</title>
+const goals=[
+ {id:"tap1",name:"Первое нажатие",desc:"Нажми на свинью один раз.",test:()=>game.taps>=1,reward:5},
+ {id:"tap100",name:"Начало фермы",desc:"Сделай 100 нажатий.",test:()=>game.taps>=100,reward:20},
+ {id:"kg1000",name:"Первая тысяча",desc:"Набери 1 000 KG за всё время.",test:()=>game.total>=1000,reward:50},
+ {id:"buy1",name:"Первая покупка",desc:"Купи первое улучшение.",test:()=>game.buys>=1,reward:20},
+ {id:"kg10000",name:"Большая ферма",desc:"Набери 10 000 KG за всё время.",test:()=>game.total>=10000,reward:100}
+];
 
-<style>
-* {
-  box-sizing: border-box;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString("ru-RU");
+
+function save(){
+ localStorage.setItem("pigClickerSave",JSON.stringify(game));
 }
-
-body {
-  margin: 0;
-  background: #090c09;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+function toast(msg){
+ $("toast").textContent=msg;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),1500);
 }
-
-.app {
-  max-width: 520px;
-  margin: auto;
-  padding: 14px 13px 105px;
+function stageIndex(){
+ let i=0;
+ for(let j=0;j<stages.length;j++){
+  if(game.total>=stages[j].need)i=j;
+ }
+ return i;
 }
-
-.balances {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.balance, .panel, .upgrade {
-  background: linear-gradient(145deg,#202520,#111411);
-  border: 1px solid #343c34;
-  border-radius: 17px;
-  box-shadow: 0 5px 16px #0008;
-}
-
-.balance {
-  padding: 13px 5px;
-  text-align: center;
-}
-
-.balance .symbol {
-  font-size: 25px;
-}
-
-.balance strong {
-  display: block;
-  font-size: 21px;
-  margin-top: 5px;
-}
-
-.balance small {
-  color: #929b92;
-  font-size: 11px;
-}
-
-.green {
-  color: #67e84c;
-}
-
-.purple {
-  color: #bd82ff;
-}
-
-.progress {
-  margin-top: 13px;
-  padding: 14px;
-}
-
-.progress-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-}
-
-.bar {
-  height: 12px;
-  margin-top: 12px;
-  background: #080a08;
-  border: 1px solid #414841;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg,#43c52d,#8af65b);
-  border-radius: 20px;
-  transition: width .2s;
-}
-
-.xp {
-  text-align: center;
-  color: #aab1aa;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.pig-area {
-  height: 410px;
-  margin: 14px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  border-radius: 25px;
-  background:
-    radial-gradient(ellipse at 50% 70%,#254b19 0%,#142112 35%,#090c09 75%);
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.pig-area::after {
-  content: "";
-  position: absolute;
-  bottom: 23px;
-  width: 75%;
-  height: 24px;
-  border-radius: 50%;
-  background: #0009;
-  filter: blur(13px);
-}
-
-.pig {
-  font-size: 205px;
-  position: relative;
-  z-index: 1;
-  filter: drop-shadow(0 10px 24px #4bdc3540);
-  transition: transform .12s;
-}
-
-.pig-area:active .pig {
-  transform: scale(.94);
-}
-
-.hint {
-  position: absolute;
-  bottom: 8px;
-  z-index: 2;
-  color: #a9b5a5;
-  font-size: 12px;
-}
-
-.float {
-  position: absolute;
-  color: #8cff65;
-  font-weight: bold;
-  font-size: 24px;
-  pointer-events: none;
-  animation: rise .7s forwards;
-  z-index: 4;
-}
-
-@keyframes rise {
-  to {
-    transform: translateY(-100px);
-    opacity: 0;
+function renderAchievements(){
+ $("achievementsList").innerHTML="";
+ goals.forEach(g=>{
+  const done=g.test();
+  const claimed=game.claimed.includes(g.id);
+  const el=document.createElement("div");
+  el.className="achievement"+(claimed?" done":"");
+  el.innerHTML=<div class="emoji">${claimed?"✅":"🏅"}</div>
+   <div><b>${g.name}</b><small>${g.desc} Награда: ${g.reward} PP</small></div>;
+  if(done&&!claimed){
+   const btn=document.createElement("button");
+   btn.className="buy";
+   btn.textContent="Забрать";
+   btn.onclick=()=>{
+    game.pp+=g.reward;
+    game.claimed.push(g.id);
+    save();render();toast("Получено "+g.reward+" PP!");
+   };
+   el.appendChild(btn);
+  }else if(claimed){
+   const label=document.createElement("small");
+   label.textContent="Получено";
+   el.appendChild(label);
   }
+  $("achievementsList").appendChild(el);
+ });
 }
+function render(){
+ $("kg").textContent=fmt(game.kg);
+ $("total").textContent=fmt(game.total);
+ $("pp").textContent=fmt(game.pp);
+ $("power").textContent=fmt(game.power)+" KG";
+ $("income").textContent=fmt(game.income)+" KG";
+ $("farmTotal").textContent=fmt(game.total)+" KG";
+ $("farmPower").textContent=fmt(game.power)+" KG";
+ $("farmIncome").textContent=fmt(game.income)+" KG/сек";
+ $("farmBuys").textContent=fmt(game.buys);
+ $("farmTaps").textContent=fmt(game.taps);
+ $("level").textContent="УРОВЕНЬ "+(stageIndex()+1);
 
-.upgrades {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
+ const i=stageIndex(),s=stages[i],next=stages[i+1];
+ $("stage").textContent=s.name;
+ $("pigStage").textContent=s.title;
+ $("pig").textContent=s.pig;
+
+ if(next){
+  const progress=(game.total-s.need)/(next.need-s.need)*100;
+  $("progress").style.width=Math.max(0,Math.min(100,progress))+"%";
+  $("progressText").textContent=fmt(game.total)+" / "+fmt(next.need)+" KG";
+ }else{
+  $("progress").style.width="100%";
+  $("progressText").textContent="МАКСИМАЛЬНАЯ СТАДИЯ";
+ }
+ $("buyClick").textContent=fmt(game.clickCost)+" KG";
+ $("buyAuto").textContent=fmt(game.autoCost)+" KG";
+ $("buyClick").disabled=game.kg<game.clickCost;
+ $("buyAuto").disabled=game.kg<game.autoCost;
+ $("clickDesc").textContent="Сейчас "+fmt(game.power)+" KG за нажатие";
+ $("autoDesc").textContent="Сейчас "+fmt(game.income)+" KG в секунду";
+ renderAchievements();
 }
-
-.upgrade {
-  padding: 13px 10px;
+function earn(amount){
+ game.kg+=amount;
+ game.total+=amount;
 }
-
-.upgrade-title {
-  font-size: 14px;
-  font-weight: bold;
+function tapPig(e){
+ earn(game.power);
+ game.taps++;
+ if(game.taps%10===0)game.pp++;
+ const area=$("pigArea");
+ const r=area.getBoundingClientRect();
+ const f=document.createElement("div");
+ f.className="float";
+ f.textContent="+"+fmt(game.power)+" KG";
+ f.style.left=(e.clientX-r.left)+"px";
+ f.style.top=(e.clientY-r.top)+"px";
+ area.appendChild(f);
+ setTimeout(()=>f.remove(),750);
+ save();render();
 }
+$("pig").addEventListener("pointerdown",tapPig);
 
-.upgrade-desc {
-  color: #9da69c;
-  font-size: 11px;
-  margin: 9px 0;
-  min-height: 27px;
-}
-
-.buy {
-  width: 100%;
-  border: 1px solid #58bd42;
-  background: linear-gradient(#286d20,#174b17);
-  color: white;
-  padding: 11px 5px;
-  border-radius: 11px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.buy:active {
-  transform: scale(.97);
-}
-
-.buy:disabled {
-  opacity: .4;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 520px;
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
-  background: #111511;
-  border-top: 1px solid #303830;
-  z-index: 10;
-}
-
-nav button {
-  background: none;
-  border: none;
-  color: #929a91;
-  font-size: 10px;
-  padding: 5px 0;
-}
-
-nav button span {
-  display: block;
-  font-size: 22px;
-  margin-bottom: 5px;
-}
-
-nav button.active {
-  color: #79ed58;
-}
-
-</style>
-</head>
-
-<body>
-<div class="app">
-
-  <div class="balances">
-    <div class="balance">
-      <div class="symbol">🪙</div>
-      <strong id="kg">0</strong>
-      <small>KG баланс</small>
-    </div>
-
-    <div class="balance">
-      <div class="symbol green">⬡</div>
-      <strong id="total">0</strong>
-      <small>Всего KG</small>
-    </div>
-
-    <div class="balance">
-      <div class="symbol purple">⬡</div>
-      <strong id="pp">0</strong>
-      <small>PP</small>
-    </div>
-  </div>
-
-  <div class="panel progress">
-    <div class="progress-top">
-      <strong id="stage">НОВИЧОК</strong>
-      <span id="level">Уровень 1</span>
-    </div>
-
-    <div class="bar">
-      <div class="bar-fill" id="bar"></div>
-    </div>
-
-    <div class="xp" id="xp">0 / 1 000 KG</div>
-  </div>
-
-  <div class="pig-area" id="pigArea">
-    <div class="pig" id="pig">🐷</div>
-    <div class="hint">НАЖИМАЙ НА СВИНЬЮ</div>
-  </div>
-
-  <div class="upgrades">
-
-    <div class="upgrade">
-      <div class="upgrade-title">🪙 Сила клика</div>
-      <div class="upgrade-desc" id="clickDesc">
-        +1 KG за нажатие
-      </div>
-      <button class="buy" id="clickBuy">
-        Улучшить · 50 KG
-      </button>
-    </div>
-
-    <div class="upgrade">
-      <div class="upgrade-title">⚡ Автодоход</div>
-      <div class="upgrade-desc" id="autoDesc">
-        +0 KG в секунду
-      </div>
-      <button class="buy" id="autoBuy">
-        Улучшить · 100 KG
-      </button>
-    </div>
-
-  </div>
-</div>
-
-<nav>
-  <button class="active"><span>⌂</span>Главная</button>
-  <button><span>↗</span>Улучшения</button>
-  <button><span>🏆</span>Достижения</button>
-  <button><span>🌾</span>Ферма</button>
-  <button><span>⚙</span>Настройки</button>
-</nav>
-
-<script>
-let data = {
-  kg: 0,
-  total: 0,
-  pp: 0,
-  clickPower: 1,
-  autoPower: 0,
-  clickCost: 50,
-  autoCost: 100,
-  clicks: 0
+$("buyClick").onclick=()=>{
+ if(game.kg<game.clickCost)return;
+ game.kg-=game.clickCost;
+ game.power+=1;
+ game.clickLevel++;
+ game.buys++;
+ game.clickCost=Math.ceil(game.clickCost*1.7);
+ save();render();toast("Сила нажатия улучшена!");
+};
+$("buyAuto").onclick=()=>{
+ if(game.kg<game.autoCost)return;
+ game.kg-=game.autoCost;
+ game.income+=1;
+ game.autoLevel++;
+ game.buys++;
+ game.autoCost=Math.ceil(game.autoCost*1.8);
+ save();render();toast("Автокормушка улучшена!");
 };
 
-try {
-  const saved = localStorage.getItem("pigClickerSave");
-  if (saved) {
-    data = {...data, ...JSON.parse(saved)};
-  }
-} catch(e) {}
-
-const el = id => document.getElementById(id);
-
-function format(n) {
-  return Math.floor(n).toLocaleString("ru-RU");
-}
-
-function save() {
-  localStorage.setItem("pigClickerSave", JSON.stringify(data));
-}
-
-function render() {
-  el("kg").textContent = format(data.kg);
-  el("total").textContent = format(data.total);
-  el("pp").textContent = format(data.pp);
-
-  el("clickDesc").textContent =
-    "+" + data.clickPower + " KG за нажатие";
-
-  el("autoDesc").textContent =
-    "+" + data.autoPower + " KG в секунду";
-
-  el("clickBuy").textContent =
-    "Улучшить · " + format(data.clickCost) + " KG";
-
-  el("autoBuy").textContent =
-    "Улучшить · " + format(data.autoCost) + " KG";
-
-  el("clickBuy").disabled = data.kg < data.clickCost;
-  el("autoBuy").disabled = data.kg < data.autoCost;
-
-  const progress = Math.min(data.total / 1000 * 100, 100);
-  el("bar").style.width = progress + "%";
-  el("xp").textContent =
-    format(Math.min(data.total, 1000)) + " / 1 000 KG";
-
-  el("level").textContent = "Уровень 1";
-  el("stage").textContent = "НОВИЧОК";
-}
-
-function earn(amount, x, y) {
-  data.kg += amount;
-  data.total += amount;
-  data.clicks++;
-
-  if (data.clicks % 10 === 0) {
-    data.pp++;
-  }
-
-  if (x !== undefined) {
-    const popup = document.createElement("div");
-    popup.className = "float";
-    popup.textContent = "+" + amount + " KG";
-    popup.style.left = x + "px";
-    popup.style.top = y + "px";
-    el("pigArea").appendChild(popup);
-    setTimeout(() => popup.remove(), 750);
-  }
-
-  render();
-  save();
-}
-
-el("pigArea").addEventListener("pointerdown", e => {
-  const rect = el("pigArea").getBoundingClientRect();
-  earn(data.clickPower, e.clientX - rect.left, e.clientY - rect.top);
+document.querySelectorAll(".nav button").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  $(btn.dataset.page).classList.add("active");
+ };
 });
 
-el("clickBuy").onclick = () => {
-  if (data.kg < data.clickCost) return;
-
-  data.kg -= data.clickCost;
-  data.clickPower++;
-  data.clickCost = Math.floor(data.clickCost * 1.7);
-
-  render();
-  save();
+$("saveBtn").onclick=()=>{
+ save();toast("Прогресс сохранён!");
+};
+$("resetBtn").onclick=()=>{
+ if(confirm("Точно сбросить весь прогресс?")){
+  game={...defaults,claimed:[]};
+  save();render();toast("Прогресс сброшен");
+ }
 };
 
-el("autoBuy").onclick = () => {
-  if (data.kg < data.autoCost) return;
-
-  data.kg -= data.autoCost;
-  data.autoPower++;
-  data.autoCost = Math.floor(data.autoCost * 1.8);
-
-  render();
-  save();
-};
-
-setInterval(() => {
-  if (data.autoPower > 0) {
-    earn(data.autoPower);
-  }
-}, 1000);
+setInterval(()=>{
+ if(game.income>0){
+  earn(game.income);
+  save();render();
+ }
+},1000);
 
 render();
 </script>
 </body>
-</html>
+ </html>
+   
