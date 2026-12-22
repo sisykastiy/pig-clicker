@@ -195,9 +195,8 @@ function renderAchievements(){
   const claimed=game.claimed.includes(g.id);
   const el=document.createElement("div");
   el.className="achievement"+(claimed?" done":"");
-  el.innerHTML=<div class="emoji">${claimed?"✅":"🏅"}</div>
-   <div><b>${g.name}</b><small>${g.desc} Награда: ${g.reward} PP</small></div>;
-  if(done&&!claimed){
+  el.innerHTML = `<div class="emoji">${claimed?"✅":"🏅"}</div>
+   <div><b>${g.name}</b><small>${g.desc} Награда: ${g.reward} PP</small></div>`;
    const btn=document.createElement("button");
    btn.className="buy";
    btn.textContent="Забрать";
