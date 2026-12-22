@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -24,7 +25,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px}
 .pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
-.pig{font-size:155px;line-height:1;user-select:none;transition:transform .12s;filter:drop-shadow(0 15px 20px #0009)}
+.pig{font-size:155px;line-height:1;user-select:none;cursor:pointer;transition:transform .12s;filter:drop-shadow(0 15px 20px #0009)}
 .pig:active{transform:scale(.91)}
 .pig-name{font-weight:bold;font-size:15px;margin-top:15px;color:#b9e8a4}
 .tap-hint{color:#829184;font-size:12px;margin-top:10px}
@@ -33,7 +34,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .up-icon{font-size:27px}.up-info{flex:1;min-width:0}
 .up-info b{font-size:13px}.up-info small{display:block;color:#87968a;font-size:11px;margin-top:5px}
 .buy{border:0;background:#78d64d;color:#10200c;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px}
-.buy:disabled{background:#354037;color:#7e8a80}
+.buy:disabled{background:#354037;color:#7e8a80;cursor:not-allowed}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:#111813;border-top:1px solid #29352b;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}
 .nav button{border:0;background:none;color:#849087;font-size:10px;padding:5px 0}
 .nav button span{display:block;font-size:20px;margin-bottom:5px}
@@ -142,16 +143,24 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 <div class="toast" id="toast"></div>
 
 <script>
+"use strict";
+
 const defaults={
  kg:0,total:0,pp:0,power:1,income:0,
  clickCost:50,autoCost:100,clickLevel:0,autoLevel:0,
  taps:0,buys:0,claimed:[]
 };
+
 let game={...defaults};
+
 try{
  const saved=JSON.parse(localStorage.getItem("pigClickerSave"));
  if(saved) game={...defaults,...saved};
-}catch(e){}
+}catch(e){
+ console.log("Не удалось загрузить сохранение",e);
+}
+
+if(!Array.isArray(game.claimed)) game.claimed=[];
 
 const stages=[
  {name:"НОВИЧОК",title:"СВИНЬЯ-НОВИЧОК",need:0,pig:"🐷"},
@@ -162,7 +171,8 @@ const stages=[
  {name:"МИЛЛИАРДЕР",title:"СВИНЬЯ-МИЛЛИАРДЕР",need:10000000,pig:"🐷"},
  {name:"ЛЕГЕНДА",title:"СВИНЬЯ-ЛЕГЕНДА",need:100000000,pig:"🐷"}
 ];
- const goals=[
+
+const goals=[
  {id:"tap1",name:"Первое нажатие",desc:"Нажми на свинью один раз.",test:()=>game.taps>=1,reward:5},
  {id:"tap100",name:"Начало фермы",desc:"Сделай 100 нажатий.",test:()=>game.taps>=100,reward:20},
  {id:"kg1000",name:"Первая тысяча",desc:"Набери 1 000 KG за всё время.",test:()=>game.total>=1000,reward:50},
@@ -174,13 +184,19 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Math.floor(n).toLocaleString("ru-RU");
 
 function save(){
- localStorage.setItem("pigClickerSave",JSON.stringify(game));
+ try{
+  localStorage.setItem("pigClickerSave",JSON.stringify(game));
+ }catch(e){
+  console.log("Ошибка сохранения",e);
+ }
 }
+
 function toast(msg){
  $("toast").textContent=msg;
  $("toast").classList.add("show");
  setTimeout(()=>$("toast").classList.remove("show"),1500);
 }
+
 function stageIndex(){
  let i=0;
  for(let j=0;j<stages.length;j++){
@@ -188,51 +204,69 @@ function stageIndex(){
  }
  return i;
 }
+
 function renderAchievements(){
- $("achievementsList").innerHTML="";
+ const list=$("achievementsList");
+ list.innerHTML="";
+
  goals.forEach(g=>{
   const done=g.test();
   const claimed=game.claimed.includes(g.id);
+
   const el=document.createElement("div");
   el.className="achievement"+(claimed?" done":"");
-  el.innerHTML = `<div class="emoji">${claimed?"✅":"🏅"}</div>
-   <div><b>${g.name}</b><small>${g.desc} Награда: ${g.reward} PP</small></div>`;
+
+  el.innerHTML=`
+   <div class="emoji">${claimed?"✅":"🏅"}</div>
+   <div><b>${g.name}</b>
+   <small>${g.desc} Награда: ${g.reward} PP</small></div>
+  `;
 
   if(done&&!claimed){
    const btn=document.createElement("button");
    btn.className="buy";
    btn.textContent="Забрать";
+
    btn.onclick=()=>{
+    if(game.claimed.includes(g.id))return;
     game.pp+=g.reward;
     game.claimed.push(g.id);
-    save();render();toast("Получено "+g.reward+" PP!");
+    save();
+    render();
+    toast("Получено "+g.reward+" PP!");
    };
+
    el.appendChild(btn);
   }else if(claimed){
    const label=document.createElement("small");
    label.textContent="Получено";
    el.appendChild(label);
   }
-  $("achievementsList").appendChild(el);
+
+  list.appendChild(el);
  });
 }
 
- });
-}
 function render(){
  $("kg").textContent=fmt(game.kg);
  $("total").textContent=fmt(game.total);
  $("pp").textContent=fmt(game.pp);
+
  $("power").textContent=fmt(game.power)+" KG";
  $("income").textContent=fmt(game.income)+" KG";
+
  $("farmTotal").textContent=fmt(game.total)+" KG";
  $("farmPower").textContent=fmt(game.power)+" KG";
  $("farmIncome").textContent=fmt(game.income)+" KG/сек";
  $("farmBuys").textContent=fmt(game.buys);
  $("farmTaps").textContent=fmt(game.taps);
+
  $("level").textContent="УРОВЕНЬ "+(stageIndex()+1);
 
- const i=stageIndex(),s=stages[i],next=stages[i+1];
+ const i=stageIndex();
+ const s=stages[i];
+ const next=stages[i+1];
+
  $("stage").textContent=s.name;
  $("pigStage").textContent=s.title;
  $("pig").textContent=s.pig;
@@ -245,77 +279,109 @@ function render(){
   $("progress").style.width="100%";
   $("progressText").textContent="МАКСИМАЛЬНАЯ СТАДИЯ";
  }
+
  $("buyClick").textContent=fmt(game.clickCost)+" KG";
  $("buyAuto").textContent=fmt(game.autoCost)+" KG";
+
  $("buyClick").disabled=game.kg<game.clickCost;
  $("buyAuto").disabled=game.kg<game.autoCost;
+
  $("clickDesc").textContent="Сейчас "+fmt(game.power)+" KG за нажатие";
  $("autoDesc").textContent="Сейчас "+fmt(game.income)+" KG в секунду";
+
  renderAchievements();
 }
+
 function earn(amount){
  game.kg+=amount;
  game.total+=amount;
 }
+
 function tapPig(e){
  earn(game.power);
  game.taps++;
+
  if(game.taps%10===0)game.pp++;
+
  const area=$("pigArea");
  const r=area.getBoundingClientRect();
+
  const f=document.createElement("div");
  f.className="float";
  f.textContent="+"+fmt(game.power)+" KG";
- f.style.left=(e.clientX-r.left)+"px";
- f.style.top=(e.clientY-r.top)+"px";
+
+ const x=e.clientX||r.left+r.width/2;
+ const y=e.clientY||r.top+r.height/2;
+
+ f.style.left=(x-r.left)+"px";
+ f.style.top=(y-r.top)+"px";
+
  area.appendChild(f);
  setTimeout(()=>f.remove(),750);
- save();render();
+
+ save();
+ render();
 }
-$("pig").addEventListener("pointerdown",tapPig);
+
+$("pig").addEventListener("click",tapPig);
 
 $("buyClick").onclick=()=>{
  if(game.kg<game.clickCost)return;
+
  game.kg-=game.clickCost;
  game.power+=1;
  game.clickLevel++;
  game.buys++;
  game.clickCost=Math.ceil(game.clickCost*1.7);
- save();render();toast("Сила нажатия улучшена!");
+
+ save();
+ render();
+ toast("Сила нажатия улучшена!");
 };
+
 $("buyAuto").onclick=()=>{
  if(game.kg<game.autoCost)return;
+
  game.kg-=game.autoCost;
  game.income+=1;
  game.autoLevel++;
  game.buys++;
  game.autoCost=Math.ceil(game.autoCost*1.8);
- save();render();toast("Автокормушка улучшена!");
+
+ save();
+ render();
+ toast("Автокормушка улучшена!");
 };
 
 document.querySelectorAll(".nav button").forEach(btn=>{
  btn.onclick=()=>{
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
   btn.classList.add("active");
   $(btn.dataset.page).classList.add("active");
  };
 });
 
 $("saveBtn").onclick=()=>{
- save();toast("Прогресс сохранён!");
+ save();
+ toast("Прогресс сохранён!");
 };
+
 $("resetBtn").onclick=()=>{
  if(confirm("Точно сбросить весь прогресс?")){
   game={...defaults,claimed:[]};
-  save();render();toast("Прогресс сброшен");
+  save();
+  render();
+  toast("Прогресс сброшен");
  }
 };
 
 setInterval(()=>{
  if(game.income>0){
   earn(game.income);
-  save();render();
+  save();
+  render();
  }
 },1000);
 
