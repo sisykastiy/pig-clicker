@@ -1,4 +1,168 @@
-const goals=[
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d0b">
+<title>Pig Clicker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d0b;color:#f2f5f2;font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:21px;font-weight:900}.logo span{color:#8ee65d}
+.level{font-size:12px;color:#a6b1a7;background:#18211a;padding:9px 12px;border-radius:20px}
+.balances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.balance{background:#141b16;border:1px solid #253328;border-radius:15px;padding:12px 9px}
+.balance small{color:#89958b;font-size:10px}
+.balance strong{display:block;font-size:17px;margin-top:6px;overflow-wrap:anywhere}
+.balance:first-child strong{color:#9bed69}
+.balance:last-child strong{color:#e6c76c}
+.panel{background:#141b16;border:1px solid #253328;border-radius:19px;padding:16px;margin-top:14px}
+.progress-head{display:flex;justify-content:space-between;font-size:12px;color:#aab5ac}
+.bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px}
+.pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
+.pig{font-size:155px;line-height:1;user-select:none;transition:transform .12s;filter:drop-shadow(0 15px 20px #0009)}
+.pig:active{transform:scale(.91)}
+.pig-name{font-weight:bold;font-size:15px;margin-top:15px;color:#b9e8a4}
+.tap-hint{color:#829184;font-size:12px;margin-top:10px}
+.section-title{font-size:17px;font-weight:800;margin:0 0 13px}
+.upgrade{display:flex;align-items:center;gap:12px;padding:12px;background:#1a241c;border-radius:14px;margin-top:9px}
+.up-icon{font-size:27px}.up-info{flex:1;min-width:0}
+.up-info b{font-size:13px}.up-info small{display:block;color:#87968a;font-size:11px;margin-top:5px}
+.buy{border:0;background:#78d64d;color:#10200c;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px}
+.buy:disabled{background:#354037;color:#7e8a80}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:#111813;border-top:1px solid #29352b;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}
+.nav button{border:0;background:none;color:#849087;font-size:10px;padding:5px 0}
+.nav button span{display:block;font-size:20px;margin-bottom:5px}
+.nav button.active{color:#9bea70}
+.page{display:none}.page.active{display:block}
+.stat-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #29332b;font-size:13px}
+.stat-row:last-child{border:0}
+.achievement{padding:13px;background:#1a241c;border-radius:13px;margin-top:9px;display:flex;gap:12px;align-items:center}
+.achievement .emoji{font-size:26px}
+.achievement small{display:block;color:#91a092;margin-top:4px}
+.achievement.done{border:1px solid #70bd4e}
+.muted{color:#89968c;font-size:12px;line-height:1.5}
+.action{width:100%;padding:13px;border:1px solid #354337;border-radius:12px;background:#1b271e;color:#eaf3e9;margin-top:10px}
+.danger{color:#ff9b8e;border-color:#694039}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#263b28;border:1px solid #557c4e;border-radius:20px;padding:10px 17px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.toast.show{opacity:1}
+.float{position:absolute;color:#a8f477;font-weight:900;font-size:22px;pointer-events:none;animation:up .7s forwards}
+@keyframes up{to{transform:translateY(-65px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">PIG <span>CLICKER</span></div>
+ <div class="level" id="level">УРОВЕНЬ 1</div>
+</header>
+
+<div class="balances">
+ <div class="balance"><small>ТВОИ KG</small><strong id="kg">0</strong></div>
+ <div class="balance"><small>ВСЕГО KG</small><strong id="total">0</strong></div>
+ <div class="balance"><small>ТВОИ PP</small><strong id="pp">0</strong></div>
+</div>
+
+<section class="page active" id="home">
+ <div class="panel">
+  <div class="progress-head"><span id="stage">НОВИЧОК</span><span id="progressText">0 / 1 000 KG</span></div>
+  <div class="bar"><div class="bar-fill" id="progress"></div></div>
+ </div>
+ <div class="pig-area" id="pigArea">
+  <div class="pig" id="pig">🐷</div>
+  <div class="pig-name" id="pigStage">СВИНЬЯ-НОВИЧОК</div>
+  <div class="tap-hint">НАЖИМАЙ НА СВИНЬЮ</div>
+ </div>
+ <div class="panel">
+  <h3 class="section-title">Твои улучшения</h3>
+  <div class="stat-row"><span>KG за нажатие</span><b id="power">1 KG</b></div>
+  <div class="stat-row"><span>Доход в секунду</span><b id="income">0 KG</b></div>
+ </div>
+</section>
+
+<section class="page" id="upgrades">
+ <div class="panel">
+  <h2 class="section-title">Магазин улучшений</h2>
+  <p class="muted">Покупай улучшения за KG и развивай свою свинью.</p>
+  <div class="upgrade">
+   <div class="up-icon">👆</div>
+   <div class="up-info"><b>Сильнее нажатие</b><small id="clickDesc">+1 KG за нажатие</small></div>
+   <button class="buy" id="buyClick">50 KG</button>
+  </div>
+  <div class="upgrade">
+   <div class="up-icon">🌾</div>
+   <div class="up-info"><b>Автокормушка</b><small id="autoDesc">+1 KG в секунду</small></div>
+   <button class="buy" id="buyAuto">100 KG</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="achievements">
+ <div class="panel">
+  <h2 class="section-title">Достижения</h2>
+  <p class="muted">Выполняй цели и получай PP.</p>
+  <div id="achievementsList"></div>
+ </div>
+</section>
+
+<section class="page" id="farm">
+ <div class="panel">
+  <h2 class="section-title">Твоя ферма</h2>
+  <p class="muted">Здесь будет развиваться твоя свиноферма.</p>
+  <div class="stat-row"><span>Общий вес за всё время</span><b id="farmTotal">0 KG</b></div>
+  <div class="stat-row"><span>Сила нажатия</span><b id="farmPower">1 KG</b></div>
+  <div class="stat-row"><span>Автодоход</span><b id="farmIncome">0 KG/сек</b></div>
+  <div class="stat-row"><span>Покупок улучшений</span><b id="farmBuys">0</b></div>
+  <div class="stat-row"><span>Нажатий</span><b id="farmTaps">0</b></div>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="panel">
+  <h2 class="section-title">Настройки</h2>
+  <p class="muted">Прогресс сохраняется в браузере на этом устройстве.</p>
+  <button class="action" id="saveBtn">💾 Сохранить прогресс</button>
+  <button class="action danger" id="resetBtn">Сбросить весь прогресс</button>
+  <p class="muted">Это тестовая версия. Для общего аккаунта и рейтинга позже подключим сервер и базу данных.</p>
+ </div>
+</section>
+</div>
+
+<div class="nav">
+ <button class="active" data-page="home"><span>🐷</span>Главная</button>
+ <button data-page="upgrades"><span>⚡</span>Улучшения</button>
+ <button data-page="achievements"><span>🏆</span>Достижения</button>
+ <button data-page="farm"><span>🌱</span>Ферма</button>
+ <button data-page="settings"><span>⚙️</span>Настройки</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const defaults={
+ kg:0,total:0,pp:0,power:1,income:0,
+ clickCost:50,autoCost:100,clickLevel:0,autoLevel:0,
+ taps:0,buys:0,claimed:[]
+};
+let game={...defaults};
+try{
+ const saved=JSON.parse(localStorage.getItem("pigClickerSave"));
+ if(saved) game={...defaults,...saved};
+}catch(e){}
+
+const stages=[
+ {name:"НОВИЧОК",title:"СВИНЬЯ-НОВИЧОК",need:0,pig:"🐷"},
+ {name:"ПОДРОСТОК",title:"СВИНЬЯ-ПОДРОСТОК",need:1000,pig:"🐽"},
+ {name:"ОБЫЧНАЯ СВИНЬЯ",title:"ОБЫЧНАЯ СВИНЬЯ",need:10000,pig:"🐷"},
+ {name:"ТОЛСТЯК",title:"СВИНЬЯ-ТОЛСТЯК",need:100000,pig:"🐷"},
+ {name:"БОСС",title:"СВИНЬЯ-БОСС",need:1000000,pig:"🐷"},
+ {name:"МИЛЛИАРДЕР",title:"СВИНЬЯ-МИЛЛИАРДЕР",need:10000000,pig:"🐷"},
+ {name:"ЛЕГЕНДА",title:"СВИНЬЯ-ЛЕГЕНДА",need:100000000,pig:"🐷"}
+];
+ const goals=[
  {id:"tap1",name:"Первое нажатие",desc:"Нажми на свинью один раз.",test:()=>game.taps>=1,reward:5},
  {id:"tap100",name:"Начало фермы",desc:"Сделай 100 нажатий.",test:()=>game.taps>=100,reward:20},
  {id:"kg1000",name:"Первая тысяча",desc:"Набери 1 000 KG за всё время.",test:()=>game.total>=1000,reward:50},
@@ -154,5 +318,4 @@ setInterval(()=>{
 render();
 </script>
 </body>
- </html>
-   
+</html>
