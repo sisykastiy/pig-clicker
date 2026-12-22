@@ -197,6 +197,8 @@ function renderAchievements(){
   el.className="achievement"+(claimed?" done":"");
   el.innerHTML = `<div class="emoji">${claimed?"✅":"🏅"}</div>
    <div><b>${g.name}</b><small>${g.desc} Награда: ${g.reward} PP</small></div>`;
+
+  if(done&&!claimed){
    const btn=document.createElement("button");
    btn.className="buy";
    btn.textContent="Забрать";
@@ -212,6 +214,9 @@ function renderAchievements(){
    el.appendChild(label);
   }
   $("achievementsList").appendChild(el);
+ });
+}
+
  });
 }
 function render(){
