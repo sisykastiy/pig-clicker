@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -25,16 +24,20 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px}
 .pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
-.pig{font-size:155px;line-height:1;user-select:none;cursor:pointer;transition:transform .12s;filter:drop-shadow(0 15px 20px #0009)}
-.pig:active{transform:scale(.91)}
-.pig-name{font-weight:bold;font-size:15px;margin-top:15px;color:#b9e8a4}
+.pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;cursor:pointer;transition:transform .12s;filter:drop-shadow(0 15px 20px #0009)}
+.pig:active{transform:scale(.94)}
+.pig img{width:100%;height:100%;object-fit:contain;display:block}
+.pig .fallback{display:none;font-size:155px;line-height:1}
+.pig.image-missing img{display:none}
+.pig.image-missing .fallback{display:block}
+.pig-name{font-weight:bold;font-size:15px;margin-top:8px;color:#b9e8a4}
 .tap-hint{color:#829184;font-size:12px;margin-top:10px}
 .section-title{font-size:17px;font-weight:800;margin:0 0 13px}
 .upgrade{display:flex;align-items:center;gap:12px;padding:12px;background:#1a241c;border-radius:14px;margin-top:9px}
 .up-icon{font-size:27px}.up-info{flex:1;min-width:0}
 .up-info b{font-size:13px}.up-info small{display:block;color:#87968a;font-size:11px;margin-top:5px}
 .buy{border:0;background:#78d64d;color:#10200c;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px}
-.buy:disabled{background:#354037;color:#7e8a80;cursor:not-allowed}
+.buy:disabled{background:#354037;color:#7e8a80;cursor:not--allowed}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:#111813;border-top:1px solid #29352b;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}
 .nav button{border:0;background:none;color:#849087;font-size:10px;padding:5px 0}
 .nav button span{display:block;font-size:20px;margin-bottom:5px}
@@ -61,7 +64,6 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <div class="logo">PIG <span>CLICKER</span></div>
  <div class="level" id="level">УРОВЕНЬ 1</div>
 </header>
-
 <div class="balances">
  <div class="balance"><small>ТВОИ KG</small><strong id="kg">0</strong></div>
  <div class="balance"><small>ВСЕГО KG</small><strong id="total">0</strong></div>
@@ -70,12 +72,15 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 
 <section class="page active" id="home">
  <div class="panel">
-  <div class="progress-head"><span id="stage">НОВИЧОК</span><span id="progressText">0 / 1 000 KG</span></div>
+  <div class="progress-head"><span id="stage">БОМЖ</span><span id="progressText">0 / 1 000 KG</span></div>
   <div class="bar"><div class="bar-fill" id="progress"></div></div>
  </div>
  <div class="pig-area" id="pigArea">
-  <div class="pig" id="pig">🐷</div>
-  <div class="pig-name" id="pigStage">СВИНЬЯ-НОВИЧОК</div>
+  <div class="pig" id="pig">
+   <img id="pigImage" src="images/bomzh.png" alt="Свинья Бомж">
+   <span class="fallback" id="pigFallback">🐷</span>
+  </div>
+  <div class="pig-name" id="pigStage">СВИНЬЯ-БОМЖ</div>
   <div class="tap-hint">НАЖИМАЙ НА СВИНЬЮ</div>
  </div>
  <div class="panel">
@@ -163,13 +168,12 @@ try{
 if(!Array.isArray(game.claimed)) game.claimed=[];
 
 const stages=[
- {name:"НОВИЧОК",title:"СВИНЬЯ-НОВИЧОК",need:0,pig:"🐷"},
- {name:"ПОДРОСТОК",title:"СВИНЬЯ-ПОДРОСТОК",need:1000,pig:"🐽"},
- {name:"ОБЫЧНАЯ СВИНЬЯ",title:"ОБЫЧНАЯ СВИНЬЯ",need:10000,pig:"🐷"},
- {name:"ТОЛСТЯК",title:"СВИНЬЯ-ТОЛСТЯК",need:100000,pig:"🐷"},
- {name:"БОСС",title:"СВИНЬЯ-БОСС",need:1000000,pig:"🐷"},
- {name:"МИЛЛИАРДЕР",title:"СВИНЬЯ-МИЛЛИАРДЕР",need:10000000,pig:"🐷"},
- {name:"ЛЕГЕНДА",title:"СВИНЬЯ-ЛЕГЕНДА",need:100000000,pig:"🐷"}
+ {name:"БОМЖ",title:"СВИНЬЯ-БОМЖ",need:0,pig:"images/bomzh.png",className:"bomzh",fallback:"🐷"},
+ {name:"БЕДОЛАГА",title:"СВИНЬЯ-БЕДОЛАГА",need:1000,pig:"images/bedolaga.png",className:"bedolaga",fallback:"🐽"},
+ {name:"ХРЯК",title:"СВИНЬЯ-ХРЯК",need:10000,pig:"images/hryak.png",className:"hryak",fallback:"🐷"},
+ {name:"ТОЛСТЯК",title:"СВИНЬЯ-ТОЛСТЯК",need:100000,pig:"images/tolstyak.png",className:"tolstyak",fallback:"🐷"},
+ {name:"БОГАЧ",title:"СВИНЬЯ-БОГАЧ",need:1000000,pig:"images/bogach.png",className:"bogach",fallback:"🐷"},
+ {name:"СИСЬКАСТЫЙ",title:"СВИНЬЯ-СИСЬКАСТЫЙ",need:10000000,pig:"images/siskastiy.png",className:"siskastiy",fallback:"🐷"}
 ];
 
 const goals=[
@@ -212,10 +216,8 @@ function renderAchievements(){
  goals.forEach(g=>{
   const done=g.test();
   const claimed=game.claimed.includes(g.id);
-
   const el=document.createElement("div");
   el.className="achievement"+(claimed?" done":"");
-
   el.innerHTML=`
    <div class="emoji">${claimed?"✅":"🏅"}</div>
    <div><b>${g.name}</b>
@@ -226,7 +228,6 @@ function renderAchievements(){
    const btn=document.createElement("button");
    btn.className="buy";
    btn.textContent="Забрать";
-
    btn.onclick=()=>{
     if(game.claimed.includes(g.id))return;
     game.pp+=g.reward;
@@ -235,14 +236,12 @@ function renderAchievements(){
     render();
     toast("Получено "+g.reward+" PP!");
    };
-
    el.appendChild(btn);
   }else if(claimed){
    const label=document.createElement("small");
    label.textContent="Получено";
    el.appendChild(label);
   }
-
   list.appendChild(el);
  });
 }
@@ -260,7 +259,6 @@ function render(){
  $("farmIncome").textContent=fmt(game.income)+" KG/сек";
  $("farmBuys").textContent=fmt(game.buys);
  $("farmTaps").textContent=fmt(game.taps);
-
  $("level").textContent="УРОВЕНЬ "+(stageIndex()+1);
 
  const i=stageIndex();
@@ -269,7 +267,20 @@ function render(){
 
  $("stage").textContent=s.name;
  $("pigStage").textContent=s.title;
- $("pig").textContent=s.pig;
+
+ const pig=$("pig");
+ const pigImage=$("pigImage");
+ pig.className="pig "+s.className;
+ $("pigFallback").textContent=s.fallback;
+ pigImage.alt=s.title;
+ pig.classList.remove("image-missing");
+ pigImage.onerror=()=>pig.classList.add("image-missing");
+ pigImage.onload=()=>pig.classList.remove("image-missing");
+ if(pigImage.getAttribute("src")!==s.pig){
+  pigImage.src=s.pig;
+ }else if(pigImage.complete&&pigImage.naturalWidth===0){
+  pig.classList.add("image-missing");
+ }
 
  if(next){
   const progress=(game.total-s.need)/(next.need-s.need)*100;
@@ -282,7 +293,6 @@ function render(){
 
  $("buyClick").textContent=fmt(game.clickCost)+" KG";
  $("buyAuto").textContent=fmt(game.autoCost)+" KG";
-
  $("buyClick").disabled=game.kg<game.clickCost;
  $("buyAuto").disabled=game.kg<game.autoCost;
 
@@ -300,22 +310,17 @@ function earn(amount){
 function tapPig(e){
  earn(game.power);
  game.taps++;
-
  if(game.taps%10===0)game.pp++;
 
  const area=$("pigArea");
  const r=area.getBoundingClientRect();
-
  const f=document.createElement("div");
  f.className="float";
  f.textContent="+"+fmt(game.power)+" KG";
-
  const x=e.clientX||r.left+r.width/2;
  const y=e.clientY||r.top+r.height/2;
-
  f.style.left=(x-r.left)+"px";
  f.style.top=(y-r.top)+"px";
-
  area.appendChild(f);
  setTimeout(()=>f.remove(),750);
 
@@ -327,13 +332,11 @@ $("pig").addEventListener("click",tapPig);
 
 $("buyClick").onclick=()=>{
  if(game.kg<game.clickCost)return;
-
  game.kg-=game.clickCost;
  game.power+=1;
  game.clickLevel++;
  game.buys++;
  game.clickCost=Math.ceil(game.clickCost*1.7);
-
  save();
  render();
  toast("Сила нажатия улучшена!");
@@ -341,13 +344,11 @@ $("buyClick").onclick=()=>{
 
 $("buyAuto").onclick=()=>{
  if(game.kg<game.autoCost)return;
-
  game.kg-=game.autoCost;
  game.income+=1;
  game.autoLevel++;
  game.buys++;
  game.autoCost=Math.ceil(game.autoCost*1.8);
-
  save();
  render();
  toast("Автокормушка улучшена!");
@@ -357,7 +358,6 @@ document.querySelectorAll(".nav button").forEach(btn=>{
  btn.onclick=()=>{
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
   btn.classList.add("active");
   $(btn.dataset.page).classList.add("active");
  };
