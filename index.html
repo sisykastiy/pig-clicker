@@ -305,7 +305,7 @@ function render(){
  const pig=$("pig");
  const pigImage=$("pigImage");
  pig.className="pig "+s.className;
- $("pigFallback").innerHTML=${JSON.stringify(pigSvg)};
+ $("pigFallback").innerHTML="<svg viewBox=\"0 0 200 200\" width=\"190\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Зелёная свинья с висячими ушами\"><path d=\"M56 57 C39 35 13 30 10 51 C7 73 24 92 48 89 L60 79Z\" fill=\"#58d83d\" stroke=\"#173b12\" stroke-width=\"6\"/><path d=\"M144 57 C161 35 187 30 190 51 C193 73 176 92 152 89 L140 79Z\" fill=\"#58d83d\" stroke=\"#173b12\" stroke-width=\"6\"/><path d=\"M52 48 Q100 18 148 48 Q176 72 165 125 Q154 177 100 180 Q46 177 35 125 Q24 72 52 48Z\" fill=\"#70e34d\" stroke=\"#173b12\" stroke-width=\"6\"/><path d=\"M57 89 Q76 80 88 91 M112 91 Q124 80 143 89\" fill=\"none\" stroke=\"#173b12\" stroke-width=\"7\" stroke-linecap=\"round\"/><ellipse cx=\"100\" cy=\"121\" rx=\"43\" ry=\"29\" fill=\"#9af26b\" stroke=\"#173b12\" stroke-width=\"5\"/><ellipse cx=\"84\" cy=\"119\" rx=\"7\" ry=\"12\" fill=\"#173b12\"/><ellipse cx=\"116\" cy=\"119\" rx=\"7\" ry=\"12\" fill=\"#173b12\"/><path d=\"M86 151 Q100 160 114 151\" fill=\"none\" stroke=\"#173b12\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>";
  pigImage.alt=s.title;
  pig.classList.remove("image-missing");
  pigImage.onerror=()=>pig.classList.add("image-missing");
