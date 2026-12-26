@@ -28,6 +28,8 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;transition:transform .12s;filter:none;background:transparent;mix-blend-mode:normal}
 .pig:active{transform:scale(.94)}
 .pig img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;background:transparent}
+/* У следующих артов фон изображения чёрный: смешиваем только сами картинки с фоном игры */
+.pig.bedolaga img,.pig.hryak img,.pig.tolstyak img,.pig.bogach img,.pig.siskastiy img{mix-blend-mode:screen}
 .pig .fallback{display:none;font-size:155px;line-height:1}
 .pig.image-missing img{display:none}
 .pig.image-missing .fallback{display:block}
