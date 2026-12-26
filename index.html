@@ -38,7 +38,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .pig-mood{min-height:17px;margin-top:8px;color:#a6b69f;font-size:12px;text-align:center;transition:opacity .25s}
 .section-title{font-size:17px;font-weight:800;margin:0 0 13px}
 .upgrade{display:flex;align-items:center;gap:12px;padding:12px;background:#1a241c;border-radius:14px;margin-top:9px}
-.up-icon{font-size:27px}.up-info{flex:1;min-width:0}
+.up-icon{width:34px;height:34px;flex:none}.up-icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px #0008)}.up-info{flex:1;min-width:0}
 .up-info b{font-size:13px}.up-info small{display:block;color:#87968a;font-size:11px;margin-top:5px}
 .buy{border:0;background:#78d64d;color:#10200c;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px}
 .buy:disabled{background:#354037;color:#7e8a80;cursor:not--allowed}
@@ -51,7 +51,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .stat-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #29332b;font-size:13px}
 .stat-row:last-child{border:0}
 .achievement{padding:13px;background:#1a241c;border-radius:13px;margin-top:9px;display:flex;gap:12px;align-items:center}
-.achievement .emoji{font-size:26px}
+.achievement .emoji{width:30px;height:30px;flex:none}.achievement .emoji svg{width:100%;height:100%;display:block}
 .achievement small{display:block;color:#91a092;margin-top:4px}
 .achievement.done{border:1px solid #70bd4e}
 .muted{color:#89968c;font-size:12px;line-height:1.5}
@@ -74,7 +74,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 @keyframes evolvePop{0%{opacity:0;transform:translateY(28px) scale(.72)}65%{opacity:1;transform:translateY(-5px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes evolvePig{0%{transform:rotate(-18deg) scale(.4)}55%{transform:rotate(12deg) scale(1.25)}100%{transform:rotate(0) scale(1)}}
 .evolve-card{width:min(330px,100%);padding:25px 22px;text-align:center;background:linear-gradient(145deg,#1b2b1d,#101812);border:1px solid #527a43;border-radius:22px;box-shadow:0 18px 70px #0009}
-.evolve-icon{font-size:40px;margin-bottom:8px}.evolve-kicker{color:#9bea70;font-size:11px;font-weight:800;letter-spacing:2px}.evolve-title{font-size:21px;font-weight:900;margin:9px 0;color:#f2f5f2}.evolve-sub{font-size:13px;color:#a5b2a6;line-height:1.5;margin-bottom:18px}.evolve-card button{width:100%;border:0;border-radius:11px;padding:13px;background:#8ee65d;color:#10200c;font-weight:900}
+.evolve-icon{width:54px;height:54px;margin:0 auto 8px}.evolve-icon svg{width:100%;height:100%;display:block}.evolve-kicker{color:#9bea70;font-size:11px;font-weight:800;letter-spacing:2px}.evolve-title{font-size:21px;font-weight:900;margin:9px 0;color:#f2f5f2}.evolve-sub{font-size:13px;color:#a5b2a6;line-height:1.5;margin-bottom:18px}.evolve-card button{width:100%;border:0;border-radius:11px;padding:13px;background:#8ee65d;color:#10200c;font-weight:900}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes up{to{transform:translateY(-65px);opacity:0}}
 </style>
@@ -117,12 +117,12 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
   <h2 class="section-title">Магазин улучшений</h2>
   <p class="muted">Покупай улучшения за KG и развивай свою свинью.</p>
   <div class="upgrade">
-   <div class="up-icon">👆</div>
+   <div class="up-icon"><svg viewBox="0 0 64 64"><path d="M25 31V13q0-6 6-6t6 6v17l4-5q5-5 9 0 3 4 0 8L38 53q-3 5-10 5H17q-7 0-9-7L5 38q-1-6 5-7 5-1 7 5l2 5V31q0-5 3-5t3 5Z" fill="#f2b77b" stroke="#6b351d" stroke-width="3"/><path d="M10 15q7-8 15-2M43 10q8 2 10 10" fill="none" stroke="#ffc94e" stroke-width="4" stroke-linecap="round"/></svg></div>
    <div class="up-info"><b>Сильнее нажатие</b><small id="clickDesc">+1 KG за нажатие</small></div>
    <button class="buy" id="buyClick">50 KG</button>
   </div>
   <div class="upgrade">
-   <div class="up-icon">🌾</div>
+   <div class="up-icon"><svg viewBox="0 0 64 64"><path d="M32 57V10M32 24Q14 23 14 8q18 0 18 16Zm0 10Q50 33 51 18 34 17 32 34Zm0 9Q14 42 13 28q17-1 19 15Zm0 8Q50 49 52 35 35 34 32 49Z" fill="#8ed34c" stroke="#315d23" stroke-width="3" stroke-linejoin="round"/><path d="M19 58h26" stroke="#a97a3b" stroke-width="5" stroke-linecap="round"/></svg></div>
    <div class="up-info"><b>Автокормушка</b><small id="autoDesc">+1 KG в секунду</small></div>
    <button class="buy" id="buyAuto">100 KG</button>
   </div>
@@ -153,7 +153,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <div class="panel">
   <h2 class="section-title">Настройки</h2>
   <p class="muted">Прогресс сохраняется в браузере на этом устройстве.</p>
-  <button class="action" id="saveBtn">💾 Сохранить прогресс</button>
+  <button class="action" id="saveBtn">Сохранить прогресс</button>
   <button class="action danger" id="resetBtn">Сбросить весь прогресс</button>
   <p class="muted">Это тестовая версия. Для общего аккаунта и рейтинга позже подключим сервер и базу данных.</p>
  </div>
@@ -161,7 +161,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 </div>
 
 <div class="nav">
- <button class="active" data-page="home"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 24 6 13q-1-8 7-5l12 9h14l12-9q8-3 7 5l-3 16q5 8 2 17-5 13-25 13T7 46q-4-12 2-22Z" fill="#42e51c" stroke="#142b0d" stroke-width="4" stroke-linejoin="round"/><path d="M13 25 11 15l12 8M51 25l2-10-12 8" fill="#a5ff65" stroke="#142b0d" stroke-width="3"/><path d="M10 28q22-8 44 0l-2 12q-20 8-40 0Z" fill="#10151b" stroke="#05080b" stroke-width="3"/><path d="m15 30 12-1 2 7-12 2Zm22-1 12 1-2 8-12-2Z" fill="#7c8790"/><ellipse cx="32" cy="45" rx="13" ry="10" fill="#8aff42" stroke="#17340d" stroke-width="3"/><ellipse cx="27" cy="45" rx="2.5" ry="4" fill="#18350e"/><ellipse cx="37" cy="45" rx="2.5" ry="4" fill="#18350e"/></svg>Главная</button>
+ <button class="active" data-page="home"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25 8 12q-2-8 7-5l12 10h10L49 7q9-3 7 6l-4 15q5 8 2 17-5 14-22 14T10 45q-4-12 2-20Z" fill="#45df24" stroke="#173b12" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 24-2-11 13 9m27 2 3-11-13 9" fill="#a5fa70" stroke="#173b12" stroke-width="2.5"/><path d="M18 29q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#16340f" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="14" ry="10" fill="#8af34d" stroke="#173b12" stroke-width="3"/><ellipse cx="27" cy="43" rx="2.5" ry="4" fill="#173b12"/><ellipse cx="37" cy="43" rx="2.5" ry="4" fill="#173b12"/><path d="M28 52q4 3 8 0" fill="none" stroke="#173b12" stroke-width="2" stroke-linecap="round"/></svg>Главная</button>
  <button data-page="upgrades"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m36 3-25 34h17l-3 24 29-39H36Z" fill="#ffbf19" stroke="#542d00" stroke-width="4" stroke-linejoin="round"/><path d="m36 11-16 22h14l-2 15 14-21H32Z" fill="#fff078"/></svg>Улучшения</button>
  <button data-page="achievements"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 8h26v8q0 17-13 22Q19 33 19 16Z" fill="#ffca26" stroke="#754000" stroke-width="3"/><path d="M19 13H8q-2 17 15 18M45 13h11q2 17-15 18" fill="none" stroke="#ffb91e" stroke-width="6"/><path d="M29 38h6v10h10v7H19v-7h10Z" fill="#e99a16" stroke="#754000" stroke-width="3"/><path d="m32 13 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#fff17b"/></svg>Достижения</button>
  <button data-page="farm"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m5 34 27-23 27 23v5L32 60 5 39Z" fill="#5acb37" stroke="#183a16" stroke-width="3"/><path d="M19 28V17l13-10 13 10v11Z" fill="#d93c32" stroke="#541b19" stroke-width="3"/><path d="M15 28h34v22H15Z" fill="#b92d27" stroke="#5b211b" stroke-width="3"/><path d="m11 28 21-18 21 18" fill="#323747" stroke="#161c27" stroke-width="4"/><path d="M27 37h10v13H27Z" fill="#f3d9a1" stroke="#632d20" stroke-width="2"/><path d="M7 45h50M9 40v12m46-12v12" stroke="#e9b64d" stroke-width="3"/></svg>Ферма</button>
@@ -169,7 +169,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 </div>
 <div class="toast" id="toast"></div>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon">🐷</div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
+<div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon">${pigSvg}</div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
 
 <script>
 "use strict";
@@ -192,8 +192,8 @@ try{
 if(!Array.isArray(game.claimed)) game.claimed=[];
 
 const stages=[
- {name:"БОМЖ",title:"СВИНЬЯ-БОМЖ",need:0,pig:"file_00000000c2509210857237c0d46e732f.png",className:"bomzh",fallback:"🐷"},
- {name:"БЕДОЛАГА",title:"СВИНЬЯ-БЕДОЛАГА",need:1000,pig:"file_0000000094089210b3f5ecaeeb9c1191.png",className:"bedolaga",fallback:"🐽"},
+ {name:"БОМЖ",title:"СВИНЬЯ-БОМЖ",need:0,pig:"file_00000000c2509210857237c0d46e732f.png",className:"bomzh",fallback:""},
+ {name:"БЕДОЛАГА",title:"СВИНЬЯ-БЕДОЛАГА",need:1000,pig:"file_0000000094089210b3f5ecaeeb9c1191.png",className:"bedolaga",fallback:""},
  {name:"ХРЯК",title:"СВИНЬЯ-ХРЯК",need:10000,pig:"file_0000000073689210be6471d0cb8b580d.png",className:"hryak",fallback:"🐷"},
  {name:"ТОЛСТЯК",title:"СВИНЬЯ-ТОЛСТЯК",need:100000,pig:"file_00000000acf8921090a016d640438139.png",className:"tolstyak",fallback:"🐷"},
  {name:"БОГАЧ",title:"СВИНЬЯ-БОГАЧ",need:1000000,pig:"file_00000000336c9210ba723f0ee560d348.png",className:"bogach",fallback:"🐷"},
@@ -273,7 +273,7 @@ function renderAchievements(){
 let previousStageIndex=null;
 let pendingEvolutionTitle=null;
 let moodPosition=0;
-const pigMoods=[["Пока просто отдыхаю…","Есть что-нибудь вкусное?","Ну нажми уже на меня 😏"],["Кажется, я начинаю крепнуть!","Не ожидал такого внимания.","Продолжаем расти!"],["Вот это жизнь хряка!","Я уже чувствую свою мощь.","Ещё немного — и стану легендой."],["Мне тут всё мало места.","Главное — не останавливаться!","Кажется, я стал солиднее."],["Деньги любят тишину… и корм.","Моя ферма — мои правила.","Стиль есть, осталось стать богаче."],["Я достиг вершины. Пока что.","Легенды тоже любят перекусить.","Ну что, кто тут главный?"]];
+const pigMoods=[["Пока просто отдыхаю…","Есть что-нибудь вкусное?","Ну нажми уже на меня"],["Кажется, я начинаю крепнуть!","Не ожидал такого внимания.","Продолжаем расти!"],["Вот это жизнь хряка!","Я уже чувствую свою мощь.","Ещё немного — и стану легендой."],["Мне тут всё мало места.","Главное — не останавливаться!","Кажется, я стал солиднее."],["Деньги любят тишину… и корм.","Моя ферма — мои правила.","Стиль есть, осталось стать богаче."],["Я достиг вершины. Пока что.","Легенды тоже любят перекусить.","Ну что, кто тут главный?"]];
 function updatePigMood(){const el=$("pigMood");if(!el)return;const arr=pigMoods[stageIndex()]||pigMoods[0];el.style.opacity="0";setTimeout(()=>{el.textContent=arr[moodPosition%arr.length];el.style.opacity="1";moodPosition++;},180);}
 function showEvolution(title){$("evolveTitle").textContent=title;$("evolveBackdrop").classList.remove("show");requestAnimationFrame(()=>$("evolveBackdrop").classList.add("show"));}
 function closeEvolution(){$("evolveBackdrop").classList.remove("show");}
@@ -305,7 +305,7 @@ function render(){
  const pig=$("pig");
  const pigImage=$("pigImage");
  pig.className="pig "+s.className;
- $("pigFallback").textContent=s.fallback;
+ $("pigFallback").innerHTML=${JSON.stringify(pigSvg)};
  pigImage.alt=s.title;
  pig.classList.remove("image-missing");
  pigImage.onerror=()=>pig.classList.add("image-missing");
