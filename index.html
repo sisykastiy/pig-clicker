@@ -418,7 +418,7 @@ function render(){
     let head=0,tail=0;
     const isBackground=i=>{
      const p=i*4,r=px[p],g=px[p+1],b=px[p+2];
-     return px[p+3]>0 && Math.max(r,g,b)<88 && Math.max(r,g,b)-Math.min(r,g,b)<48;
+     return px[p+3]>0 && Math.max(r,g,b)<28 && Math.max(r,g,b)-Math.min(r,g,b)<18;
     };
     const add=i=>{if(i>=0&&i<w*h&&!seen[i]&&isBackground(i)){seen[i]=1;queue[tail++]=i;}};
     for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}
