@@ -44,7 +44,8 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .buy:disabled{background:#354037;color:#7e8a80;cursor:not--allowed}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:#111813;border-top:1px solid #29352b;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}
 .nav button{border:0;background:none;color:#849087;font-size:10px;padding:5px 0}
-.nav button span{display:block;font-size:20px;margin-bottom:5px}
+.nav button .nav-icon{display:block;width:34px;height:34px;margin:0 auto 5px;filter:drop-shadow(0 2px 3px #0008);transition:transform .18s,filter .18s}
+.nav button.active .nav-icon{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 7px #83e85b88)}
 .nav button.active{color:#9bea70}
 .page{display:none}.page.active{display:block}
 .stat-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #29332b;font-size:13px}
@@ -160,11 +161,11 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 </div>
 
 <div class="nav">
- <button class="active" data-page="home"><span>🐷</span>Главная</button>
- <button data-page="upgrades"><span>⚡</span>Улучшения</button>
- <button data-page="achievements"><span>🏆</span>Достижения</button>
- <button data-page="farm"><span>🌱</span>Ферма</button>
- <button data-page="settings"><span>⚙️</span>Настройки</button>
+ <button class="active" data-page="home"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 24 6 13q-1-8 7-5l12 9h14l12-9q8-3 7 5l-3 16q5 8 2 17-5 13-25 13T7 46q-4-12 2-22Z" fill="#42e51c" stroke="#142b0d" stroke-width="4" stroke-linejoin="round"/><path d="M13 25 11 15l12 8M51 25l2-10-12 8" fill="#a5ff65" stroke="#142b0d" stroke-width="3"/><path d="M10 28q22-8 44 0l-2 12q-20 8-40 0Z" fill="#10151b" stroke="#05080b" stroke-width="3"/><path d="m15 30 12-1 2 7-12 2Zm22-1 12 1-2 8-12-2Z" fill="#7c8790"/><ellipse cx="32" cy="45" rx="13" ry="10" fill="#8aff42" stroke="#17340d" stroke-width="3"/><ellipse cx="27" cy="45" rx="2.5" ry="4" fill="#18350e"/><ellipse cx="37" cy="45" rx="2.5" ry="4" fill="#18350e"/></svg>Главная</button>
+ <button data-page="upgrades"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m36 3-25 34h17l-3 24 29-39H36Z" fill="#ffbf19" stroke="#542d00" stroke-width="4" stroke-linejoin="round"/><path d="m36 11-16 22h14l-2 15 14-21H32Z" fill="#fff078"/></svg>Улучшения</button>
+ <button data-page="achievements"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 8h26v8q0 17-13 22Q19 33 19 16Z" fill="#ffca26" stroke="#754000" stroke-width="3"/><path d="M19 13H8q-2 17 15 18M45 13h11q2 17-15 18" fill="none" stroke="#ffb91e" stroke-width="6"/><path d="M29 38h6v10h10v7H19v-7h10Z" fill="#e99a16" stroke="#754000" stroke-width="3"/><path d="m32 13 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#fff17b"/></svg>Достижения</button>
+ <button data-page="farm"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m5 34 27-23 27 23v5L32 60 5 39Z" fill="#5acb37" stroke="#183a16" stroke-width="3"/><path d="M19 28V17l13-10 13 10v11Z" fill="#d93c32" stroke="#541b19" stroke-width="3"/><path d="M15 28h34v22H15Z" fill="#b92d27" stroke="#5b211b" stroke-width="3"/><path d="m11 28 21-18 21 18" fill="#323747" stroke="#161c27" stroke-width="4"/><path d="M27 37h10v13H27Z" fill="#f3d9a1" stroke="#632d20" stroke-width="2"/><path d="M7 45h50M9 40v12m46-12v12" stroke="#e9b64d" stroke-width="3"/></svg>Ферма</button>
+ <button data-page="settings"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m27 4 10 0 2 8q4 1 7 4l8-3 5 9-6 6q1 5 0 9l6 6-5 9-8-3q-3 3-7 4l-2 8H27l-2-8q-4-1-7-4l-8 3-5-9 6-6q-1-5 0-9l-6-6 5-9 8 3q3-3 7-4Z" fill="#aebbc9" stroke="#354253" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="#19232d" stroke="#65758a" stroke-width="4"/></svg>Настройки</button>
 </div>
 <div class="toast" id="toast"></div>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
