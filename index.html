@@ -60,7 +60,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#263b28;border:1px solid #557c4e;border-radius:20px;padding:10px 17px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
 .toast.show{opacity:1}
 .float{position:absolute;color:#a8f477;font-weight:900;font-size:22px;pointer-events:none;animation:up .7s forwards}
-.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 18% 18%,#284b2b55,transparent 42%),radial-gradient(ellipse at 85% 72%,#1d472b44,transparent 38%),radial-gradient(ellipse at 50% 100%,#263d2855,transparent 55%),linear-gradient(160deg,#0b120d 0%,#101a13 48%,#0a100c 100%)}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 18% 18%,#284b2b55,transparent 42%),radial-gradient(ellipse at 85% 72%,#1d472b44,transparent 38%),radial-gradient(ellipse at 50% 100%,#263d2855,transparent 55%),linear-gradient(160deg,#0b120d 0%,#101a13 48%,#0a100c 100%)}
 .ambient:before,.ambient:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.16;background:#70c94d;animation:glowMove 18s ease-in-out infinite alternate}
 .ambient:before{top:12%;left:-120px}.ambient:after{right:-130px;bottom:8%;background:#3d8b54;animation-delay:-9s}
 @keyframes glowMove{from{transform:translate(0,0) scale(.85)}to{transform:translate(45px,35px) scale(1.2)}}
@@ -81,6 +81,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 </head>
 <body>
 <div class="app" id="app" style="-webkit-tap-highlight-color:transparent">
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header>
  <div class="logo">PIG <span>CLICKER</span></div>
  <div class="level" id="level">УРОВЕНЬ 1</div>
@@ -168,7 +169,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <button data-page="settings"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m27 4 10 0 2 8q4 1 7 4l8-3 5 9-6 6q1 5 0 9l6 6-5 9-8-3q-3 3-7 4l-2 8H27l-2-8q-4-1-7-4l-8 3-5-9 6-6q-1-5 0-9l-6-6 5-9 8 3q3-3 7-4Z" fill="#aebbc9" stroke="#354253" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="#19232d" stroke="#65758a" stroke-width="4"/></svg>Настройки</button>
 </div>
 <div class="toast" id="toast"></div>
-<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
 <div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25 8 12q-2-8 7-5l12 10h10L49 7q9-3 7 6l-4 15q5 8 2 17-5 14-22 14T10 45q-4-12 2-20Z" fill="#45df24" stroke="#173b12" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 24-2-11 13 9m27 2 3-11-13 9" fill="#a5fa70" stroke="#173b12" stroke-width="2.5"/><path d="M18 29q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#16340f" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="14" ry="10" fill="#8af34d" stroke="#173b12" stroke-width="3"/><ellipse cx="27" cy="43" rx="2.5" ry="4" fill="#173b12"/><ellipse cx="37" cy="43" rx="2.5" ry="4" fill="#173b12"/><path d="M28 52q4 3 8 0" fill="none" stroke="#173b12" stroke-width="2" stroke-linecap="round"/></svg></div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
 
 <script>
