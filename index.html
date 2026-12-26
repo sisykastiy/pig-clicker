@@ -403,6 +403,37 @@ function render(){
  pigImage.onerror=()=>pig.classList.add("image-missing");
  pigImage.onload=()=>{
   pig.classList.remove("image-missing");
+  // iOS Telegram WebView may ignore mix-blend-mode for these PNGs.
+  // Remove only near-black background pixels connected to the image edges.
+  const source=pigImage.getAttribute("src")||"";
+  if(!source.startsWith("data:image/") && pigImage.dataset.alphaProcessed!==source){
+   try{
+    const w=pigImage.naturalWidth,h=pigImage.naturalHeight;
+    const canvas=document.createElement("canvas");
+    canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+    ctx.drawImage(pigImage,0,0);
+    const frame=ctx.getImageData(0,0,w,h),px=frame.data;
+    const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);
+    let head=0,tail=0;
+    const isBackground=i=>{
+     const p=i*4,r=px[p],g=px[p+1],b=px[p+2];
+     return px[p+3]>0 && Math.max(r,g,b)<88 && Math.max(r,g,b)-Math.min(r,g,b)<48;
+    };
+    const add=i=>{if(i>=0&&i<w*h&&!seen[i]&&isBackground(i)){seen[i]=1;queue[tail++]=i;}};
+    for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}
+    for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1);}
+    while(head<tail){
+     const i=queue[head++],p=i*4;px[p+3]=0;
+     const x=i%w;
+     if(x>0)add(i-1);if(x<w-1)add(i+1);
+     if(i>=w)add(i-w);if(i<w*(h-1))add(i+w);
+    }
+    ctx.putImageData(frame,0,0);
+    pigImage.dataset.alphaProcessed=source;
+    pigImage.src=canvas.toDataURL("image/png");
+   }catch(err){console.warn("PNG background processing skipped:",err);}
+  }
   if(pendingEvolutionTitle){const title=pendingEvolutionTitle;pendingEvolutionTitle=null;showEvolution(title);}
  };
  if(pigImage.getAttribute("src")!==s.pig){
