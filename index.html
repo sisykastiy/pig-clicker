@@ -9,7 +9,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 body{margin:0;background:#090d0b;color:#f2f5f2;font-family:Arial,sans-serif}
 button{font:inherit;cursor:pointer}
-.app{position:relative;z-index:1;max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 100px}
+.app{position:relative;z-index:1;max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 100px;background:transparent}
+header,.balances,.page{position:relative;z-index:1}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .logo{font-size:21px;font-weight:900}.logo span{color:#8ee65d}
 .level{font-size:12px;color:#a6b1a7;background:#18211a;padding:9px 12px;border-radius:20px}
@@ -24,9 +25,9 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px;transition:width .35s ease}
 .pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
-.pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;transition:transform .12s;filter:none;background:transparent;mix-blend-mode:screen}
+.pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;transition:transform .12s;filter:none;background:transparent;mix-blend-mode:normal}
 .pig:active{transform:scale(.94)}
-.pig img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:screen}
+.pig img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;background:transparent}
 .pig .fallback{display:none;font-size:155px;line-height:1}
 .pig.image-missing img{display:none}
 .pig.image-missing .fallback{display:block}
@@ -267,10 +268,11 @@ function renderAchievements(){
 }
 
 let previousStageIndex=null;
+let pendingEvolutionTitle=null;
 let moodPosition=0;
 const pigMoods=[["Пока просто отдыхаю…","Есть что-нибудь вкусное?","Ну нажми уже на меня 😏"],["Кажется, я начинаю крепнуть!","Не ожидал такого внимания.","Продолжаем расти!"],["Вот это жизнь хряка!","Я уже чувствую свою мощь.","Ещё немного — и стану легендой."],["Мне тут всё мало места.","Главное — не останавливаться!","Кажется, я стал солиднее."],["Деньги любят тишину… и корм.","Моя ферма — мои правила.","Стиль есть, осталось стать богаче."],["Я достиг вершины. Пока что.","Легенды тоже любят перекусить.","Ну что, кто тут главный?"]];
 function updatePigMood(){const el=$("pigMood");if(!el)return;const arr=pigMoods[stageIndex()]||pigMoods[0];el.style.opacity="0";setTimeout(()=>{el.textContent=arr[moodPosition%arr.length];el.style.opacity="1";moodPosition++;},180);}
-function showEvolution(title){$("evolveTitle").textContent=title;$("evolveBackdrop").classList.add("show");}
+function showEvolution(title){$("evolveTitle").textContent=title;$("evolveBackdrop").classList.remove("show");requestAnimationFrame(()=>$("evolveBackdrop").classList.add("show"));}
 function closeEvolution(){$("evolveBackdrop").classList.remove("show");}
 function render(){
  $("kg").textContent=fmt(game.kg);
@@ -288,7 +290,7 @@ function render(){
  $("level").textContent="УРОВЕНЬ "+(stageIndex()+1);
 
  const i=stageIndex();
- if(previousStageIndex!==null&&i>previousStageIndex){showEvolution(stages[i].title);moodPosition=0;updatePigMood();}
+ if(previousStageIndex!==null&&i>previousStageIndex){pendingEvolutionTitle=stages[i].title;moodPosition=0;updatePigMood();}
  previousStageIndex=i;
  const s=stages[i];
  const next=stages[i+1];
@@ -303,11 +305,16 @@ function render(){
  pigImage.alt=s.title;
  pig.classList.remove("image-missing");
  pigImage.onerror=()=>pig.classList.add("image-missing");
- pigImage.onload=()=>pig.classList.remove("image-missing");
+ pigImage.onload=()=>{
+  pig.classList.remove("image-missing");
+  if(pendingEvolutionTitle){const title=pendingEvolutionTitle;pendingEvolutionTitle=null;showEvolution(title);}
+ };
  if(pigImage.getAttribute("src")!==s.pig){
   pigImage.src=s.pig;
  }else if(pigImage.complete&&pigImage.naturalWidth===0){
   pig.classList.add("image-missing");
+ }else if(pigImage.complete&&pigImage.naturalWidth>0&&pendingEvolutionTitle){
+  const title=pendingEvolutionTitle;pendingEvolutionTitle=null;showEvolution(title);
  }
 
  if(next){
