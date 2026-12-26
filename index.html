@@ -214,8 +214,18 @@ function showStartupError(message){
  startupStatus.style.whiteSpace="pre-wrap";
  startupStatus.textContent="Не удалось запустить игру.\n\n"+String(message||"Неизвестная ошибка").slice(0,350)+"\n\nСделай скриншот этого сообщения.";
 }
-window.addEventListener("error",event=>showStartupError(event.message||"Ошибка JavaScript"));
-window.addEventListener("unhandledrejection",event=>showStartupError(event.reason&&event.reason.message||event.reason||"Ошибка загрузки"));
+window.addEventListener("error",event=>{
+ // Telegram Android WebView can report cross-origin SDK/resource failures only as
+ // "Script error.". Do not cover the whole game with a fatal startup screen for these.
+ if(event.message==="Script error." || (event.target && event.target!==window)){
+  console.warn("Non-fatal external resource error:",event.message||event.target);
+  return;
+ }
+ if(!startupFinished) showStartupError(event.message||"Ошибка JavaScript");
+});
+window.addEventListener("unhandledrejection",event=>{
+ if(!startupFinished) showStartupError(event.reason&&event.reason.message||event.reason||"Ошибка загрузки");
+});
 setTimeout(()=>{if(!startupFinished)showStartupError("Игра не завершила запуск за 8 секунд. Проверь интернет и обнови страницу.");},8000);
 
 const defaults={
