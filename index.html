@@ -436,7 +436,13 @@ function render(){
   }
   if(pendingEvolutionTitle){const title=pendingEvolutionTitle;pendingEvolutionTitle=null;showEvolution(title);}
  };
- if(pigImage.getAttribute("src")!==s.pig){
+ // Track the original stage asset separately from the processed data URL.
+ // Without this, every render (including every tap) reloads the original PNG,
+ // briefly bringing its black background back on iOS.
+ if(pigImage.dataset.stageSrc!==s.pig){
+  pigImage.dataset.stageSrc=s.pig;
+  pigImage.dataset.alphaProcessed="";
+  pig.classList.remove("image-missing");
   pigImage.src=s.pig;
  }else if(pigImage.complete&&pigImage.naturalWidth===0){
   pig.classList.add("image-missing");
