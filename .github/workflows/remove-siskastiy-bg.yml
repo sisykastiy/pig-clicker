@@ -2,8 +2,7 @@ name: Remove Siskastiy white background
 
 on:
   push:
-    paths:
-      - ".github/workflows/remove-siskastiy-bg.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
