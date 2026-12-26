@@ -99,7 +99,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <div class="pig-area" id="pigArea">
   <div class="pig" id="pig">
    <img id="pigImage" src="file_00000000c2509210857237c0d46e732f.png" alt="Свинья Бомж">
-   <span class="fallback" id="pigFallback">🐷</span>
+   <span class="fallback" id="pigFallback"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25 8 12q-2-8 7-5l12 10h10L49 7q9-3 7 6l-4 15q5 8 2 17-5 14-22 14T10 45q-4-12 2-20Z" fill="#45df24" stroke="#173b12" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 24-2-11 13 9m27 2 3-11-13 9" fill="#a5fa70" stroke="#173b12" stroke-width="2.5"/><path d="M18 29q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#16340f" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="14" ry="10" fill="#8af34d" stroke="#173b12" stroke-width="3"/><ellipse cx="27" cy="43" rx="2.5" ry="4" fill="#173b12"/><ellipse cx="37" cy="43" rx="2.5" ry="4" fill="#173b12"/><path d="M28 52q4 3 8 0" fill="none" stroke="#173b12" stroke-width="2" stroke-linecap="round"/></svg></span>
   </div>
   <div class="pig-name" id="pigStage">СВИНЬЯ-БОМЖ</div>
   <div class="tap-hint">НАЖИМАЙ НА СВИНЬЮ</div>
@@ -169,7 +169,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 </div>
 <div class="toast" id="toast"></div>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon">${pigSvg}</div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
+<div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25 8 12q-2-8 7-5l12 10h10L49 7q9-3 7 6l-4 15q5 8 2 17-5 14-22 14T10 45q-4-12 2-20Z" fill="#45df24" stroke="#173b12" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 24-2-11 13 9m27 2 3-11-13 9" fill="#a5fa70" stroke="#173b12" stroke-width="2.5"/><path d="M18 29q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#16340f" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="14" ry="10" fill="#8af34d" stroke="#173b12" stroke-width="3"/><ellipse cx="27" cy="43" rx="2.5" ry="4" fill="#173b12"/><ellipse cx="37" cy="43" rx="2.5" ry="4" fill="#173b12"/><path d="M28 52q4 3 8 0" fill="none" stroke="#173b12" stroke-width="2" stroke-linecap="round"/></svg></div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
 
 <script>
 "use strict";
@@ -194,10 +194,10 @@ if(!Array.isArray(game.claimed)) game.claimed=[];
 const stages=[
  {name:"БОМЖ",title:"СВИНЬЯ-БОМЖ",need:0,pig:"file_00000000c2509210857237c0d46e732f.png",className:"bomzh",fallback:""},
  {name:"БЕДОЛАГА",title:"СВИНЬЯ-БЕДОЛАГА",need:1000,pig:"file_0000000094089210b3f5ecaeeb9c1191.png",className:"bedolaga",fallback:""},
- {name:"ХРЯК",title:"СВИНЬЯ-ХРЯК",need:10000,pig:"file_0000000073689210be6471d0cb8b580d.png",className:"hryak",fallback:"🐷"},
- {name:"ТОЛСТЯК",title:"СВИНЬЯ-ТОЛСТЯК",need:100000,pig:"file_00000000acf8921090a016d640438139.png",className:"tolstyak",fallback:"🐷"},
- {name:"БОГАЧ",title:"СВИНЬЯ-БОГАЧ",need:1000000,pig:"file_00000000336c9210ba723f0ee560d348.png",className:"bogach",fallback:"🐷"},
- {name:"СИСЬКАСТЫЙ",title:"СВИНЬЯ-СИСЬКАСТЫЙ",need:10000000,pig:"file_00000000424c9210923e18e5259d3429.png",className:"siskastiy",fallback:"🐷"}
+ {name:"ХРЯК",title:"СВИНЬЯ-ХРЯК",need:10000,pig:"file_0000000073689210be6471d0cb8b580d.png",className:"hryak",fallback:""},
+ {name:"ТОЛСТЯК",title:"СВИНЬЯ-ТОЛСТЯК",need:100000,pig:"file_00000000acf8921090a016d640438139.png",className:"tolstyak",fallback:""},
+ {name:"БОГАЧ",title:"СВИНЬЯ-БОГАЧ",need:1000000,pig:"file_00000000336c9210ba723f0ee560d348.png",className:"bogach",fallback:""},
+ {name:"СИСЬКАСТЫЙ",title:"СВИНЬЯ-СИСЬКАСТЫЙ",need:10000000,pig:"file_00000000424c9210923e18e5259d3429.png",className:"siskastiy",fallback:""}
 ];
 
 const goals=[
@@ -243,7 +243,7 @@ function renderAchievements(){
   const el=document.createElement("div");
   el.className="achievement"+(claimed?" done":"");
   el.innerHTML=`
-   <div class="emoji">${claimed?"✅":"🏅"}</div>
+   <div class="emoji">${claimed?'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#65c94b" stroke="#244b20" stroke-width="2"/><path d="m9 16 5 5 9-11" fill="none" stroke="#10290d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 32 32"><path d="m16 2 4 8 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1Z" fill="#f3bd35" stroke="#754a12" stroke-width="2"/></svg>'}</div>
    <div><b>${g.name}</b>
    <small>${g.desc} Награда: ${g.reward} PP</small></div>
   `;
