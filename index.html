@@ -43,12 +43,23 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .up-info b{font-size:13px}.up-info small{display:block;color:#87968a;font-size:11px;margin-top:5px}
 .buy{border:0;background:#78d64d;color:#10200c;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px}
 .buy:disabled{background:#354037;color:#7e8a80;cursor:not--allowed}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:#111813;border-top:1px solid #29352b;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(6,1fr);background:#111813;border-top:1px solid #29352b;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}
 .nav button{border:0;background:none;color:#849087;font-size:10px;padding:5px 0}
 .nav button .nav-icon{display:block;width:34px;height:34px;margin:0 auto 5px;filter:drop-shadow(0 2px 3px #0008);transition:transform .18s,filter .18s}
 .nav button.active .nav-icon{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 7px #83e85b88)}
 .nav button.active{color:#9bea70}
 .page{display:none}.page.active{display:block}
+.daily-progress{height:11px;background:#28342a;border-radius:20px;overflow:hidden;margin:13px 0 8px}
+.daily-progress>div{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:20px;transition:width .25s}
+.daily-clock{font-size:25px;font-weight:900;color:#9bea70;font-variant-numeric:tabular-nums}
+.daily-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.daily-day{background:#1a241c;border:1px solid #29382c;border-radius:12px;padding:11px 5px;text-align:center;min-height:75px}
+.daily-day b{display:block;font-size:12px}.daily-day small{display:block;color:#9ba99c;font-size:11px;margin-top:7px}
+.daily-day.current{border-color:#8ee65d;box-shadow:0 0 0 1px #8ee65d33}
+.daily-day.claimed{background:#203523;border-color:#5b9c49}
+.daily-day.locked{opacity:.55}
+.daily-claim{width:100%;margin-top:13px;border:0;border-radius:12px;padding:14px;background:#8ee65d;color:#10200c;font-weight:900}
+.daily-claim:disabled{background:#354037;color:#7e8a80}
 .stat-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #29332b;font-size:13px}
 .stat-row:last-child{border:0}
 .achievement{padding:13px;background:#1a241c;border-radius:13px;margin-top:9px;display:flex;gap:12px;align-items:center}
@@ -139,6 +150,22 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  </div>
 </section>
 
+<section class="page" id="daily">
+ <div class="panel">
+  <h2 class="section-title">Ежедневные награды</h2>
+  <p class="muted">Играй активно 15 минут за день, чтобы открыть награду. Если просто оставить игру открытой, время не засчитывается.</p>
+  <div class="daily-clock" id="dailyClock">00:00 / 15:00</div>
+  <div class="daily-progress"><div id="dailyProgress"></div></div>
+  <div class="muted" id="dailyStatus">Начни играть — таймер запустится после твоей активности.</div>
+  <div class="daily-grid" id="dailyGrid"></div>
+  <button class="daily-claim" id="dailyClaim" disabled>Нужно сыграть 15 минут</button>
+ </div>
+ <div class="panel">
+  <h3 class="section-title">Как это работает</h3>
+  <p class="muted">Засчитывается время, пока игра открыта и ты взаимодействуешь с ней. Если не было действий 60 секунд или ты свернул игру, таймер остановится. Награда выдаётся один раз в день. Пропуск дня сбрасывает серию.</p>
+ </div>
+</section>
+
 <section class="page" id="farm">
  <div class="panel">
   <h2 class="section-title">Твоя ферма</h2>
@@ -166,6 +193,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <button class="active" data-page="home"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25 8 12q-2-8 7-5l12 10h10L49 7q9-3 7 6l-4 15q5 8 2 17-5 14-22 14T10 45q-4-12 2-20Z" fill="#45df24" stroke="#173b12" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 24-2-11 13 9m27 2 3-11-13 9" fill="#a5fa70" stroke="#173b12" stroke-width="2.5"/><path d="M18 29q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#16340f" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="14" ry="10" fill="#8af34d" stroke="#173b12" stroke-width="3"/><ellipse cx="27" cy="43" rx="2.5" ry="4" fill="#173b12"/><ellipse cx="37" cy="43" rx="2.5" ry="4" fill="#173b12"/><path d="M28 52q4 3 8 0" fill="none" stroke="#173b12" stroke-width="2" stroke-linecap="round"/></svg>Главная</button>
  <button data-page="upgrades"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m36 3-25 34h17l-3 24 29-39H36Z" fill="#ffbf19" stroke="#542d00" stroke-width="4" stroke-linejoin="round"/><path d="m36 11-16 22h14l-2 15 14-21H32Z" fill="#fff078"/></svg>Улучшения</button>
  <button data-page="achievements"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 8h26v8q0 17-13 22Q19 33 19 16Z" fill="#ffca26" stroke="#754000" stroke-width="3"/><path d="M19 13H8q-2 17 15 18M45 13h11q2 17-15 18" fill="none" stroke="#ffb91e" stroke-width="6"/><path d="M29 38h6v10h10v7H19v-7h10Z" fill="#e99a16" stroke="#754000" stroke-width="3"/><path d="m32 13 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#fff17b"/></svg>Достижения</button>
+ <button data-page="daily"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 19h40v35H12Z" fill="#6acb45" stroke="#244b20" stroke-width="3"/><path d="M8 19 32 5l24 14Z" fill="#a5ef72" stroke="#244b20" stroke-width="3"/><path d="M23 32h18M23 40h18" stroke="#173b12" stroke-width="3" stroke-linecap="round"/><path d="m45 7 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ffdb58"/></svg>Награды</button>
  <button data-page="farm"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m5 34 27-23 27 23v5L32 60 5 39Z" fill="#5acb37" stroke="#183a16" stroke-width="3"/><path d="M19 28V17l13-10 13 10v11Z" fill="#d93c32" stroke="#541b19" stroke-width="3"/><path d="M15 28h34v22H15Z" fill="#b92d27" stroke="#5b211b" stroke-width="3"/><path d="m11 28 21-18 21 18" fill="#323747" stroke="#161c27" stroke-width="4"/><path d="M27 37h10v13H27Z" fill="#f3d9a1" stroke="#632d20" stroke-width="2"/><path d="M7 45h50M9 40v12m46-12v12" stroke="#e9b64d" stroke-width="3"/></svg>Ферма</button>
  <button data-page="settings"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m27 4 10 0 2 8q4 1 7 4l8-3 5 9-6 6q1 5 0 9l6 6-5 9-8-3q-3 3-7 4l-2 8H27l-2-8q-4-1-7-4l-8 3-5-9 6-6q-1-5 0-9l-6-6 5-9 8 3q3-3 7-4Z" fill="#aebbc9" stroke="#354253" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="#19232d" stroke="#65758a" stroke-width="4"/></svg>Настройки</button>
 </div>
@@ -178,6 +206,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 
 const defaults={
  kg:0,total:0,pp:0,power:1,income:0,
+ dailyDate:"",dailySeconds:0,dailyStreak:0,dailyLastClaim:"",
  clickCost:50,autoCost:100,clickLevel:0,autoLevel:0,
  taps:0,buys:0,claimed:[]
 };
@@ -192,6 +221,7 @@ try{
 }
 
 if(!Array.isArray(game.claimed)) game.claimed=[];
+prepareDaily();
 
 const stages=[
  {name:"БОМЖ",title:"СВИНЬЯ-БОМЖ",need:0,pig:"file_00000000c2509210857237c0d46e732f.png",className:"bomzh",fallback:""},
@@ -235,6 +265,40 @@ function stageIndex(){
  return i;
 }
 
+function localDayKey(date=new Date()){
+ const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
+ return y+"-"+m+"-"+d;
+}
+function yesterdayKey(){
+ const d=new Date();d.setDate(d.getDate()-1);return localDayKey(d);
+}
+const dailyRewards=[25,50,100,150,250,400,750];
+function prepareDaily(){
+ const today=localDayKey();
+ if(game.dailyDate!==today){game.dailyDate=today;game.dailySeconds=0;}
+ if(game.dailyLastClaim && game.dailyLastClaim!==today && game.dailyLastClaim!==yesterdayKey()) game.dailyStreak=0;
+ if(!Number.isFinite(game.dailySeconds)||game.dailySeconds<0)game.dailySeconds=0;
+ if(!Number.isFinite(game.dailyStreak)||game.dailyStreak<0)game.dailyStreak=0;
+}
+function renderDaily(){
+ const seconds=Math.min(900,Math.floor(game.dailySeconds||0));
+ const ready=seconds>=900;
+ const claimed=game.dailyLastClaim===localDayKey();
+ const day=(game.dailyStreak%7)+1;
+ $("dailyClock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")+" / 15:00";
+ $("dailyProgress").style.width=(seconds/900*100)+"%";
+ $("dailyStatus").textContent=claimed?"Сегодняшняя награда уже получена. Возвращайся завтра!":ready?"Отлично! Награда дня открыта. Забирай её!":"Играй активно: осталось "+Math.ceil((900-seconds)/60)+" мин.";
+ $("dailyClaim").disabled=!ready||claimed;
+ $("dailyClaim").textContent=claimed?"Уже получено":ready?"Забрать "+dailyRewards[day-1]+" PP":"Нужно сыграть 15 минут";
+ const grid=$("dailyGrid");grid.innerHTML="";
+ dailyRewards.forEach((reward,i)=>{
+  const el=document.createElement("div");
+  const isCurrent=i===day-1,wasClaimed=claimed&&isCurrent;
+  el.className="daily-day "+(isCurrent?"current ":"")+(wasClaimed?"claimed":i>day-1?"locked":"");
+  el.innerHTML="<b>ДЕНЬ "+(i+1)+"</b><small>"+reward+" PP"+(wasClaimed?" ✓":isCurrent?" • сегодня":"")+"</small>";
+  grid.appendChild(el);
+ });
+}
 function renderAchievements(){
  const list=$("achievementsList");
  list.innerHTML="";
@@ -348,6 +412,7 @@ function render(){
  $("autoDesc").textContent="Сейчас "+fmt(game.income)+" KG в секунду";
 
  renderAchievements();
+ renderDaily();
 }
 
 function earn(amount){
@@ -415,6 +480,17 @@ document.querySelectorAll(".nav button").forEach(btn=>{
  };
 });
 
+$("dailyClaim").onclick=()=>{
+ prepareDaily();
+ if(game.dailySeconds<900||game.dailyLastClaim===localDayKey())return;
+ const day=(game.dailyStreak%7)+1;
+ const reward=dailyRewards[day-1];
+ game.pp+=reward;
+ game.dailyLastClaim=localDayKey();
+ game.dailyStreak++;
+ save();render();toast("Получено "+reward+" PP!");
+};
+
 $("saveBtn").onclick=()=>{
  save();
  toast("Прогресс сохранён!");
@@ -422,12 +498,32 @@ $("saveBtn").onclick=()=>{
 
 $("resetBtn").onclick=()=>{
  if(confirm("Точно сбросить весь прогресс?")){
-  game={...defaults,claimed:[]};
+  game={...defaults,claimed:[],dailyDate:localDayKey(),dailySeconds:0,dailyStreak:0,dailyLastClaim:""};
   save();
   render();
   toast("Прогресс сброшен");
  }
 };
+
+let lastDailyActivity=0;
+function markDailyActivity(){
+ prepareDaily();
+ lastDailyActivity=Date.now();
+}
+["pointerdown","keydown","touchstart","click"].forEach(type=>{
+ document.addEventListener(type,markDailyActivity,{passive:true});
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)lastDailyActivity=0;
+});
+setInterval(()=>{
+ prepareDaily();
+ if(!document.hidden && lastDailyActivity && Date.now()-lastDailyActivity<60000 && game.dailyLastClaim!==localDayKey()){
+  game.dailySeconds=Math.min(900,(game.dailySeconds||0)+1);
+  if(game.dailySeconds%5===0)save();
+  renderDaily();
+ }
+},1000);
 
 setInterval(()=>{
  if(game.income>0){
