@@ -15,6 +15,13 @@ header,.balances,.page{position:relative;z-index:auto}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .logo{font-size:21px;font-weight:900}.logo span{color:#8ee65d}
 .level{font-size:12px;color:#a6b1a7;background:#18211a;padding:9px 12px;border-radius:20px}
+.daily-tab{border:1px solid #40583c;background:#1a281b;color:#b9ee9a;border-radius:11px;padding:9px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.daily-overlay{display:none;position:fixed;inset:0;z-index:35;background:#020603a8;backdrop-filter:blur(3px);padding:72px 12px 12px;align-items:flex-start;justify-content:flex-start}
+.daily-overlay.show{display:flex}
+.daily-window{width:min(456px,100%);height:min(52vh,500px);min-height:320px;overflow:auto;background:#141b16;border:1px solid #40583c;border-radius:18px;padding:16px;box-shadow:0 18px 60px #0009}
+.daily-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.daily-window-head .section-title{margin:0}
+.daily-close{border:0;background:#263329;color:#dce8dc;border-radius:9px;width:34px;height:34px;font-size:24px;line-height:1;flex:none}
 .balances{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .balance{background:#141b16;border:1px solid #253328;border-radius:15px;padding:12px 9px}
 .balance small{color:#89958b;font-size:10px}
@@ -97,6 +104,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 <div class="app" id="app" style="-webkit-tap-highlight-color:transparent">
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header>
+ <button class="daily-tab" id="dailyOpen" type="button" aria-label="Ежедневные награды">🎁 Награды</button>
  <div class="logo">PIG <span>CLICKER</span></div>
  <div class="level" id="level">УРОВЕНЬ 1</div>
 </header>
@@ -118,15 +126,6 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
   <div class="pig-name" id="pigStage">СВИНЬЯ-БОМЖ</div>
   <div class="tap-hint">НАЖИМАЙ НА СВИНЬЮ</div>
   <div class="pig-mood" id="pigMood">Свинья присматривается к тебе…</div>
- </div>
- <div class="panel" id="dailyHome">
-  <h3 class="section-title">🎁 Ежедневная награда</h3>
-  <p class="muted">Играй активно 15 минут за день, чтобы открыть награду.</p>
-  <div class="daily-clock" id="dailyClock">00:00 / 15:00</div>
-  <div class="daily-progress"><div id="dailyProgress"></div></div>
-  <div class="muted" id="dailyStatus">Начни играть — таймер запустится после твоей активности.</div>
-  <div class="daily-grid" id="dailyGrid"></div>
-  <button class="daily-claim" id="dailyClaim" disabled>Нужно сыграть 15 минут</button>
  </div>
  <div class="panel">
   <h3 class="section-title">Твои улучшения</h3>
@@ -190,6 +189,17 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <button data-page="farm"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m5 34 27-23 27 23v5L32 60 5 39Z" fill="#5acb37" stroke="#183a16" stroke-width="3"/><path d="M19 28V17l13-10 13 10v11Z" fill="#d93c32" stroke="#541b19" stroke-width="3"/><path d="M15 28h34v22H15Z" fill="#b92d27" stroke="#5b211b" stroke-width="3"/><path d="m11 28 21-18 21 18" fill="#323747" stroke="#161c27" stroke-width="4"/><path d="M27 37h10v13H27Z" fill="#f3d9a1" stroke="#632d20" stroke-width="2"/><path d="M7 45h50M9 40v12m46-12v12" stroke="#e9b64d" stroke-width="3"/></svg>Ферма</button>
  <button data-page="settings"><svg class="nav-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m27 4 10 0 2 8q4 1 7 4l8-3 5 9-6 6q1 5 0 9l6 6-5 9-8-3q-3 3-7 4l-2 8H27l-2-8q-4-1-7-4l-8 3-5-9 6-6q-1-5 0-9l-6-6 5-9 8 3q3-3 7-4Z" fill="#aebbc9" stroke="#354253" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="#19232d" stroke="#65758a" stroke-width="4"/></svg>Настройки</button>
 </div>
+<div class="daily-overlay" id="dailyOverlay" aria-hidden="true">
+ <div class="daily-window" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+  <div class="daily-window-head"><h3 class="section-title" id="dailyTitle">🎁 Ежедневные награды</h3><button id="dailyClose" class="daily-close" type="button" aria-label="Закрыть">×</button></div>
+  <p class="muted">Играй активно 15 минут за день, чтобы открыть награду.</p>
+  <div class="daily-clock" id="dailyClock">00:00 / 15:00</div>
+  <div class="daily-progress"><div id="dailyProgress"></div></div>
+  <div class="muted" id="dailyStatus">Начни играть — таймер запустится после твоей активности.</div>
+  <div class="daily-grid" id="dailyGrid"></div>
+  <button class="daily-claim" id="dailyClaim" disabled>Нужно сыграть 15 минут</button>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 25 8 12q-2-8 7-5l12 10h10L49 7q9-3 7 6l-4 15q5 8 2 17-5 14-22 14T10 45q-4-12 2-20Z" fill="#45df24" stroke="#173b12" stroke-width="3.5" stroke-linejoin="round"/><path d="m13 24-2-11 13 9m27 2 3-11-13 9" fill="#a5fa70" stroke="#173b12" stroke-width="2.5"/><path d="M18 29q5-5 10 0m8 0q5-5 10 0" fill="none" stroke="#16340f" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="14" ry="10" fill="#8af34d" stroke="#173b12" stroke-width="3"/><ellipse cx="27" cy="43" rx="2.5" ry="4" fill="#173b12"/><ellipse cx="37" cy="43" rx="2.5" ry="4" fill="#173b12"/><path d="M28 52q4 3 8 0" fill="none" stroke="#173b12" stroke-width="2" stroke-linecap="round"/></svg></div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
@@ -222,7 +232,7 @@ window.addEventListener("unhandledrejection",event=>{
 setTimeout(()=>{if(!startupFinished)showStartupError("Игра не завершила запуск за 8 секунд. Проверь интернет и обнови страницу.");},8000);
 
 const defaults={
- kg:0,total:0,pp:0,coins:0,power:1,income:0,
+ kg:0,total:0,pp:0,coins:0,coinProgress:0,coinEconomyV2:false,power:1,income:0,
  dailyDate:"",dailySeconds:0,dailyStreak:0,dailyLastClaim:"",
  clickCost:50,autoCost:100,clickLevel:0,autoLevel:0,
  taps:0,buys:0,claimed:[]
@@ -239,8 +249,14 @@ try{
 
 if(!Array.isArray(game.claimed)) game.claimed=[];
 if(!Number.isFinite(game.coins)) game.coins=Number(game.pp)||0;
-game.pp=game.coins;
 game.kg=Number(game.total)||Number(game.kg)||0;
+if(!game.coinEconomyV2){
+ game.coins+=(Math.floor(game.total/2)||0);
+ game.coinProgress=((game.total||0)%2)/2;
+ game.coinEconomyV2=true;
+}
+if(!Number.isFinite(game.coinProgress)||game.coinProgress<0||game.coinProgress>=1)game.coinProgress=0;
+game.pp=game.coins;
 prepareDaily();
 
 const stages=[
@@ -474,12 +490,16 @@ function render(){
 function earn(amount){
  game.kg+=amount;
  game.total+=amount;
+ const coinProgress=(Number(game.coinProgress)||0)+amount/2;
+ const earned=Math.floor(coinProgress);
+ if(earned>0)game.coins+=earned;
+ game.coinProgress=coinProgress-earned;
+ game.pp=game.coins;
 }
 
 function tapPig(e){
  earn(game.power);
  game.taps++;
- if(game.taps%10===0)game.coins++;game.pp=game.coins;
 
  const area=$("pigArea");
  const r=area.getBoundingClientRect();
@@ -594,6 +614,11 @@ document.querySelectorAll(".nav button").forEach(btn=>{
   $(btn.dataset.page).classList.add("active");
  };
 });
+
+$("dailyOpen").onclick=()=>{$("dailyOverlay").classList.add("show");$("dailyOverlay").setAttribute("aria-hidden","false");renderDaily();};
+$("dailyClose").onclick=()=>{$("dailyOverlay").classList.remove("show");$("dailyOverlay").setAttribute("aria-hidden","true");};
+$("dailyOverlay").addEventListener("click",e=>{if(e.target===$("dailyOverlay")){$("dailyOverlay").classList.remove("show");$("dailyOverlay").setAttribute("aria-hidden","true");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("dailyOverlay").classList.remove("show");$("dailyOverlay").setAttribute("aria-hidden","true");}});
 
 $("dailyClaim").onclick=()=>{
  prepareDaily();
