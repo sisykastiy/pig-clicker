@@ -406,7 +406,7 @@ function render(){
   // iOS Telegram WebView may ignore mix-blend-mode for these PNGs.
   // Remove only near-black background pixels connected to the image edges.
   const source=pigImage.getAttribute("src")||"";
-  if(!source.startsWith("data:image/") && pigImage.dataset.alphaProcessed!==source){
+  if(s.className!=="bomzh" && !source.startsWith("data:image/") && pigImage.dataset.alphaProcessed!==source){
    try{
     const w=pigImage.naturalWidth,h=pigImage.naturalHeight;
     const canvas=document.createElement("canvas");
