@@ -208,23 +208,25 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 
 const startupStatus=document.getElementById("startupStatus");
 let startupFinished=false;
-function showStartupError(message){
+function showStartupError(message,details){
  if(!startupStatus)return;
  startupStatus.style.display="flex";
  startupStatus.style.whiteSpace="pre-wrap";
- startupStatus.textContent="Не удалось запустить игру.\n\n"+String(message||"Неизвестная ошибка").slice(0,350)+"\n\nСделай скриншот этого сообщения.";
+ startupStatus.textContent="Не удалось запустить игру.\n\n"+String(message||"Неизвестная ошибка").slice(0,350)+(details?"\n\nДиагностика: "+String(details).slice(0,700):"")+"\n\nСделай скриншот этого сообщения.";
 }
 window.addEventListener("error",event=>{
- // Telegram Android WebView can report cross-origin SDK/resource failures only as
- // "Script error.". Do not cover the whole game with a fatal startup screen for these.
  if(event.message==="Script error." || (event.target && event.target!==window)){
-  console.warn("Non-fatal external resource error:",event.message||event.target);
+  console.warn("External resource error:",event.message||event.target);
+  if(!startupFinished && event.message==="Script error.") showStartupError("Script error.",event.filename||"Источник скрипта скрыт WebView");
   return;
  }
- if(!startupFinished) showStartupError(event.message||"Ошибка JavaScript");
+ if(!startupFinished) showStartupError(event.message||"Ошибка JavaScript",
+  (event.filename||"")+(event.lineno?":"+event.lineno:"")+(event.colno?":"+event.colno:"")+(event.error&&event.error.stack?"\n"+event.error.stack:""));
 });
 window.addEventListener("unhandledrejection",event=>{
- if(!startupFinished) showStartupError(event.reason&&event.reason.message||event.reason||"Ошибка загрузки");
+ const reason=event.reason;
+ const details=reason&&reason.stack?reason.stack:(reason&&reason.name?reason.name+": ":"")+String(reason||"");
+ if(!startupFinished) showStartupError(reason&&reason.message||reason||"Ошибка загрузки",details);
 });
 setTimeout(()=>{if(!startupFinished)showStartupError("Игра не завершила запуск за 8 секунд. Проверь интернет и обнови страницу.");},8000);
 
