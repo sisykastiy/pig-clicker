@@ -24,8 +24,8 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .progress-head{display:flex;justify-content:space-between;font-size:12px;color:#aab5ac}
 .bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px;transition:width .35s ease}
-.pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
-.pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;filter:none;background:transparent;mix-blend-mode:normal}
+.pig-area{touch-action:none;height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
+.pig{touch-action:none;width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;filter:none;background:transparent;mix-blend-mode:normal}
 .pig:active{transform:none}
 .pig img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;background:transparent;transition:transform .12s ease;transform:scale(1)}
 .pig:active img{transform:scale(.94)}
@@ -454,10 +454,56 @@ function tapPig(e){
  render();
 }
 
-$("app").addEventListener("click",(e)=>{
- if(!$("home").classList.contains("active"))return;
- if(e.target.closest("button,a,input,select,textarea,[role='button'],.nav,.page:not(#home)"))return;
+// Мультитач: каждый палец обрабатывается отдельно, без двойного клика.
+const activePointers=new Set();
+const tapTimes=[];
+let antiClickUntil=0;
+function isGameTapTarget(target){
+ return !target.closest("button,a,input,select,textarea,[role='button'],.nav,.page:not(#home)");
+}
+function antiAutoClicker(now){
+ while(tapTimes.length && now-tapTimes[0]>1000)tapTimes.shift();
+ tapTimes.push(now);
+ // Жёсткий потолок скорости и распознавание почти идеально равных интервалов.
+ if(tapTimes.length>24){
+  antiClickUntil=now+1200;
+  tapTimes.length=0;
+  toast("Слишком частые нажатия. Небольшая пауза!");
+  return false;
+ }
+ if(tapTimes.length>=12){
+  const intervals=[];
+  for(let i=1;i<tapTimes.length;i++)intervals.push(tapTimes[i]-tapTimes[i-1]);
+  const avg=intervals.reduce((a,b)=>a+b,0)/intervals.length;
+  const variance=intervals.reduce((a,b)=>a+(b-avg)*(b-avg),0)/intervals.length;
+  if(avg<65 && variance<18){
+   antiClickUntil=now+1800;
+   tapTimes.length=0;
+   toast("Похоже на автоматические нажатия. Пауза 2 секунды.");
+   return false;
+  }
+ }
+ return now>=antiClickUntil;
+}
+function handleGamePointer(e){
+ if(!$("home").classList.contains("active")||!isGameTapTarget(e.target))return;
+ if(e.pointerType==="touch"){
+  e.preventDefault();
+  if(activePointers.has(e.pointerId))return;
+  activePointers.add(e.pointerId);
+  if(activePointers.size>10)return;
+ } else if(e.pointerType!=="mouse") return;
+ const now=performance.now();
+ if(!antiAutoClicker(now))return;
  tapPig(e);
+}
+$("app").addEventListener("pointerdown",handleGamePointer,{passive:false});
+document.addEventListener("pointerup",e=>activePointers.delete(e.pointerId));
+document.addEventListener("pointercancel",e=>activePointers.delete(e.pointerId));
+// Резерв для браузеров без Pointer Events и для клавиатурного click.
+$("app").addEventListener("click",e=>{
+ if(e.detail!==0 || !$("home").classList.contains("active") || !isGameTapTarget(e.target))return;
+ if(antiAutoClicker(performance.now()))tapPig(e);
 });
 
 $("buyClick").onclick=()=>{
