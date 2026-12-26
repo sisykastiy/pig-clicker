@@ -22,7 +22,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .panel{background:#141b16;border:1px solid #253328;border-radius:19px;padding:16px;margin-top:14px}
 .progress-head{display:flex;justify-content:space-between;font-size:12px;color:#aab5ac}
 .bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
-.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px;transition:width .35s ease}
 .pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
 .pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;transition:transform .12s;filter:none;background:transparent;mix-blend-mode:screen}
 .pig:active{transform:scale(.94)}
@@ -32,6 +32,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .pig.image-missing .fallback{display:block}
 .pig-name{font-weight:bold;font-size:15px;margin-top:8px;color:#b9e8a4}
 .tap-hint{color:#829184;font-size:12px;margin-top:10px}
+.pig-mood{min-height:17px;margin-top:8px;color:#a6b69f;font-size:12px;text-align:center;transition:opacity .25s}
 .section-title{font-size:17px;font-weight:800;margin:0 0 13px}
 .upgrade{display:flex;align-items:center;gap:12px;padding:12px;background:#1a241c;border-radius:14px;margin-top:9px}
 .up-icon{font-size:27px}.up-info{flex:1;min-width:0}
@@ -55,6 +56,15 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#263b28;border:1px solid #557c4e;border-radius:20px;padding:10px 17px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
 .toast.show{opacity:1}
 .float{position:absolute;color:#a8f477;font-weight:900;font-size:22px;pointer-events:none;animation:up .7s forwards}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 50% 35%,#18301b22,transparent 65%)}
+.ambient i{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#a4ec78;opacity:0;box-shadow:0 0 8px #8ee65d;animation:drift 14s linear infinite}
+.ambient i:nth-child(1){left:12%;animation-delay:-2s}.ambient i:nth-child(2){left:29%;animation-delay:-8s}.ambient i:nth-child(3){left:48%;animation-delay:-5s}.ambient i:nth-child(4){left:68%;animation-delay:-11s}.ambient i:nth-child(5){left:86%;animation-delay:-4s}
+@keyframes drift{0%{transform:translateY(0);opacity:0}15%{opacity:.3}85%{opacity:.16}100%{transform:translateY(-90vh) translateX(14px);opacity:0}}
+.evolve-backdrop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:24px;background:#020603c9;backdrop-filter:blur(5px)}
+.evolve-backdrop.show{display:flex;animation:fadeIn .25s ease}
+.evolve-card{width:min(330px,100%);padding:25px 22px;text-align:center;background:linear-gradient(145deg,#1b2b1d,#101812);border:1px solid #527a43;border-radius:22px;box-shadow:0 18px 70px #0009}
+.evolve-icon{font-size:40px;margin-bottom:8px}.evolve-kicker{color:#9bea70;font-size:11px;font-weight:800;letter-spacing:2px}.evolve-title{font-size:21px;font-weight:900;margin:9px 0;color:#f2f5f2}.evolve-sub{font-size:13px;color:#a5b2a6;line-height:1.5;margin-bottom:18px}.evolve-card button{width:100%;border:0;border-radius:11px;padding:13px;background:#8ee65d;color:#10200c;font-weight:900}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes up{to{transform:translateY(-65px);opacity:0}}
 </style>
 </head>
@@ -82,6 +92,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
   </div>
   <div class="pig-name" id="pigStage">СВИНЬЯ-БОМЖ</div>
   <div class="tap-hint">НАЖИМАЙ НА СВИНЬЮ</div>
+  <div class="pig-mood" id="pigMood">Свинья присматривается к тебе…</div>
  </div>
  <div class="panel">
   <h3 class="section-title">Твои улучшения</h3>
@@ -146,6 +157,8 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <button data-page="settings"><span>⚙️</span>Настройки</button>
 </div>
 <div class="toast" id="toast"></div>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="evolve-backdrop" id="evolveBackdrop" role="dialog" aria-modal="true" aria-labelledby="evolveTitle"><div class="evolve-card"><div class="evolve-icon">🐷</div><div class="evolve-kicker">НОВАЯ ЭВОЛЮЦИЯ</div><div class="evolve-title" id="evolveTitle">НОВАЯ СТАДИЯ</div><div class="evolve-sub">Твоя свинья выросла! Впереди новые возможности.</div><button id="evolveClose">ПРОДОЛЖИТЬ</button></div></div>
 
 <script>
 "use strict";
@@ -246,6 +259,12 @@ function renderAchievements(){
  });
 }
 
+let previousStageIndex=null;
+let moodPosition=0;
+const pigMoods=[["Пока просто отдыхаю…","Есть что-нибудь вкусное?","Ну нажми уже на меня 😏"],["Кажется, я начинаю крепнуть!","Не ожидал такого внимания.","Продолжаем расти!"],["Вот это жизнь хряка!","Я уже чувствую свою мощь.","Ещё немного — и стану легендой."],["Мне тут всё мало места.","Главное — не останавливаться!","Кажется, я стал солиднее."],["Деньги любят тишину… и корм.","Моя ферма — мои правила.","Стиль есть, осталось стать богаче."],["Я достиг вершины. Пока что.","Легенды тоже любят перекусить.","Ну что, кто тут главный?"]];
+function updatePigMood(){const el=$("pigMood");if(!el)return;const arr=pigMoods[stageIndex()]||pigMoods[0];el.style.opacity="0";setTimeout(()=>{el.textContent=arr[moodPosition%arr.length];el.style.opacity="1";moodPosition++;},180);}
+function showEvolution(title){$("evolveTitle").textContent=title;$("evolveBackdrop").classList.add("show");}
+function closeEvolution(){$("evolveBackdrop").classList.remove("show");}
 function render(){
  $("kg").textContent=fmt(game.kg);
  $("total").textContent=fmt(game.total);
@@ -262,6 +281,8 @@ function render(){
  $("level").textContent="УРОВЕНЬ "+(stageIndex()+1);
 
  const i=stageIndex();
+ if(previousStageIndex!==null&&i>previousStageIndex){showEvolution(stages[i].title);moodPosition=0;updatePigMood();}
+ previousStageIndex=i;
  const s=stages[i];
  const next=stages[i+1];
 
@@ -390,6 +411,10 @@ setInterval(()=>{
 },1000);
 
 render();
+updatePigMood();
+$("evolveClose").addEventListener("click",closeEvolution);
+$("evolveBackdrop").addEventListener("click",e=>{if(e.target===$("evolveBackdrop"))closeEvolution();});
+setInterval(updatePigMood,12000);
 </script>
 </body>
 </html>
