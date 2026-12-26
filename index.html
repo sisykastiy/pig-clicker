@@ -290,7 +290,8 @@ function render(){
  $("level").textContent="УРОВЕНЬ "+(stageIndex()+1);
 
  const i=stageIndex();
- if(previousStageIndex!==null&&i>previousStageIndex){pendingEvolutionTitle=stages[i].title;moodPosition=0;updatePigMood();}
+ const stageChanged=previousStageIndex!==null&&i>previousStageIndex;
+ if(stageChanged){pendingEvolutionTitle=stages[i].title;moodPosition=0;updatePigMood();}
  previousStageIndex=i;
  const s=stages[i];
  const next=stages[i+1];
@@ -319,7 +320,14 @@ function render(){
 
  if(next){
   const progress=(game.total-s.need)/(next.need-s.need)*100;
-  $("progress").style.width=Math.max(0,Math.min(100,progress))+"%";
+  const progressWidth=Math.max(0,Math.min(100,progress));
+  if(stageChanged){
+   $("progress").style.transition="none";
+   $("progress").style.width="0%";
+   requestAnimationFrame(()=>{$("progress").style.transition="width .35s ease";$("progress").style.width=progressWidth+"%";});
+  }else{
+   $("progress").style.width=progressWidth+"%";
+  }
   $("progressText").textContent=fmt(game.total)+" / "+fmt(next.need)+" KG";
  }else{
   $("progress").style.width="100%";
