@@ -25,9 +25,10 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .bar{height:8px;background:#28342a;border-radius:10px;margin-top:11px;overflow:hidden}
 .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#64c943,#b5f27b);border-radius:10px;transition:width .35s ease}
 .pig-area{height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;touch-action:manipulation}
-.pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;transition:transform .12s;filter:none;background:transparent;mix-blend-mode:normal}
-.pig:active{transform:none}.pig:active img{width:100%;height:100%}
-.pig img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;background:transparent}
+.pig{width:min(270px,75vw);height:245px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;filter:none;background:transparent;mix-blend-mode:normal}
+.pig:active{transform:none}
+.pig img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal;background:transparent;transition:transform .12s ease;transform:scale(1)}
+.pig:active img{transform:scale(.94)}
 /* У следующих артов фон изображения чёрный: смешиваем только сами картинки с фоном игры */
 .pig img{mix-blend-mode:screen!important;background:transparent}
 .pig .fallback{display:none;font-size:155px;line-height:1}
